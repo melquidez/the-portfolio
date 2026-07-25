@@ -2,36 +2,14 @@
 
 import { useRef, useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import Link from "next/link";
-import Image from "next/image";
-
-const ctaAvatars = [
-  "GIMRdH8dZSD3uPWu3xwSWnyRJY.jpg",
-  "PQ0CdHcvW9qzllrrn2lyBWphgQ.jpg",
-  "TpZ2CrtmA37AVPZojolRnAczbQ8.jpg",
-  "MlufJeWUmaLTDOPjyglgkEbHdQ.jpg",
-];
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const [isMobile, setIsMobile] = useState(false);
 
-  // Lock to initial viewport (sync script set --rvh before hydration)
-  const lockVh = (mult: number): string | number => {
-    if (typeof document === "undefined") return `${mult}vh`;
-    const rvh = parseFloat(
-      getComputedStyle(document.documentElement).getPropertyValue("--rvh")
-    );
-    return rvh ? `${rvh * mult}px` : `${mult}vh`;
-  };
-  const scrollHeight = lockVh(200);
-  const slidePx = (() => {
-    if (typeof document === "undefined") return 0;
-    const rvh = parseFloat(
-      getComputedStyle(document.documentElement).getPropertyValue("--rvh")
-    );
-    return rvh ? rvh * -60 : window.innerHeight * -0.6;
-  })();
+  // Lock slide to initial viewport (svh — small viewport, stable on iOS)
+  const slidePx =
+    typeof window !== "undefined" ? window.innerHeight * -0.6 : 0;
 
   useEffect(() => {
     setIsMobile(window.innerWidth < 768);
@@ -54,7 +32,7 @@ export default function Hero() {
     <section
       ref={sectionRef}
       className="relative bg-[#fcfcfc]"
-      style={{ height: scrollHeight }}
+      style={{ height: "200svh" }}
     >
       {/* FULL BACKGROUND VIDEO - sticky */}
       <div className="sticky top-0 z-0 w-full h-[100dvh] overflow-hidden">
@@ -102,22 +80,6 @@ export default function Hero() {
               <p className="mt-3 md:mt-5 max-w-md font-[family-name:var(--font-display)] text-sm md:text-lg font-light text-[#545454] leading-relaxed">
                 From Concept to Creation &mdash; Beautiful design has the power to captivate audiences
               </p>
-
-              <Link href="#team" className="inline-flex items-center gap-3 md:gap-4 mt-6 md:mt-10 group">
-                <div className="flex -space-x-2 md:-space-x-3">
-                  {ctaAvatars.map((img, i) => (
-                    <div key={i} className="relative w-8 h-8 md:w-10 md:h-10 rounded-full ring-2 ring-white overflow-hidden" style={{ zIndex: 4 - i }}>
-                      <Image src={`/assets/images/${img}`} alt="" fill className="object-cover" />
-                    </div>
-                  ))}
-                </div>
-                <span className="text-xs md:text-sm font-semibold text-[#333] group-hover:text-[#f55733] transition-colors">Meet Our Team</span>
-                <div className="w-6 h-6 md:w-8 md:h-8 rounded-full border border-[#cfcfcf] group-hover:border-[#f55733] group-hover:bg-[#f55733] flex items-center justify-center transition-all">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#757575] group-hover:text-white transition-colors md:w-[14px] md:h-[14px]">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </div>
-              </Link>
             </div>
           </div>
         </motion.div>

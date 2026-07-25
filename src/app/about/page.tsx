@@ -10,7 +10,6 @@ import LogoMarquee, {
   companyLogosRow1,
   companyLogosRow2,
 } from "@/components/LogoMarquee";
-import TeamGrid, { defaultTeam } from "@/components/TeamGrid";
 
 // ===== Stats =====
 const stats = [
@@ -395,23 +394,6 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ===== MEET OUR TEAM ===== */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-6 md:px-16">
-          <ScrollReveal>
-            <p className="section-label flex items-center gap-2 mb-3">
-              <span className="section-braces">{`{`}</span>Meet Our Team
-              <span className="section-braces">{`}`}</span>
-            </p>
-            <h2 className="section-heading mb-16">
-              Creative Professionals at Your Service
-            </h2>
-          </ScrollReveal>
-
-          <TeamGrid members={defaultTeam} />
         </div>
       </section>
 

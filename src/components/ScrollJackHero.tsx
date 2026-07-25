@@ -26,19 +26,10 @@ export default function ScrollJackHero({
 }: ScrollJackHeroProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
 
-  // Lock to initial viewport (sync script set --rvh before hydration)
-  const scrollHeight =
-    typeof document !== "undefined"
-      ? `${(parseFloat(
-          getComputedStyle(document.documentElement).getPropertyValue("--rvh")
-        ) || window.innerHeight * 0.01) * 400}px`
-      : "400vh";
+  // Lock to initial viewport (svh — small viewport, stable on iOS)
+  const scrollHeight = "400svh";
   const headingVhPx =
-    typeof document !== "undefined"
-      ? (parseFloat(
-          getComputedStyle(document.documentElement).getPropertyValue("--rvh")
-        ) || window.innerHeight * 0.01) * -100
-      : 0;
+    typeof window !== "undefined" ? window.innerHeight * -1 : 0;
 
   const { scrollYProgress: headerScroll } = useScroll({
     target: sectionRef,
