@@ -43,4 +43,6 @@ next-env.d.ts
 
 # Custom
 
-public/assets/images/*
+#public/assets/images/
+
+public/
