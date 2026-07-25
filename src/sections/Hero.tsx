@@ -16,6 +16,23 @@ export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const [isMobile, setIsMobile] = useState(false);
 
+  // Lock to initial viewport (sync script set --rvh before hydration)
+  const lockVh = (mult: number): string | number => {
+    if (typeof document === "undefined") return `${mult}vh`;
+    const rvh = parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue("--rvh")
+    );
+    return rvh ? `${rvh * mult}px` : `${mult}vh`;
+  };
+  const scrollHeight = lockVh(200);
+  const slidePx = (() => {
+    if (typeof document === "undefined") return 0;
+    const rvh = parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue("--rvh")
+    );
+    return rvh ? rvh * -60 : window.innerHeight * -0.6;
+  })();
+
   useEffect(() => {
     setIsMobile(window.innerWidth < 768);
     const handleResize = () => setIsMobile(window.innerWidth < 768);
@@ -28,8 +45,8 @@ export default function Hero() {
     offset: ["start start", "end start"],
   });
 
-  // Desktop: slide left | Mobile: slide up
-  const slideValue = isMobile ? "-60vh" : "-60vw";
+  // Desktop: slide left | Mobile: slide up (using locked pixel values)
+  const slideValue = isMobile ? slidePx : "-60vw";
   const textX = useTransform(scrollYProgress, [0, 0.6, 1], ["0vw", slideValue, slideValue]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.5, 0.65, 1], [1, 1, 0, 0]);
 
@@ -37,21 +54,20 @@ export default function Hero() {
     <section
       ref={sectionRef}
       className="relative bg-[#fcfcfc]"
-      style={{ height: "200vh" }}
+      style={{ height: scrollHeight }}
     >
       {/* FULL BACKGROUND VIDEO - sticky */}
-      <div className="sticky top-0 z-0 w-full h-screen overflow-hidden">
+      <div className="sticky top-0 z-0 w-full h-[100dvh] overflow-hidden">
         <video
           autoPlay
           muted
           loop
           playsInline
+          preload="auto"
           poster="/assets/images/video-poster-1.jpg"
           className="w-full h-full object-cover"
         >
-          {/* Desktop: hero-video-1, Mobile: hero-video-2 */}
-          <source src="/assets/videos/hero-video-1.mp4" media="(min-width: 768px)" type="video/mp4" />
-          <source src="/assets/videos/hero-video-2.mp4" media="(max-width: 767px)" type="video/mp4" />
+          <source src="/assets/videos/hero-video-1.mp4" type="video/mp4" />
         </video>
       </div>
 

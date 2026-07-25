@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#f55733]/40 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {/* Contact */}
           <div>
             <h3 className="text-xs font-bold text-[#cfcfcf] mb-5 tracking-[0.15em] uppercase">

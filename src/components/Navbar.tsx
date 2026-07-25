@@ -19,7 +19,7 @@ export default function Navbar() {
   return (
     <>
       {/* DESKTOP: 80px sidebar */}
-      <nav className="hidden md:flex fixed left-0 top-0 h-screen w-[80px] bg-white border-r border-[#f2f2f2] flex-col items-center z-50">
+      <nav className="hidden md:flex fixed left-0 top-0 h-[100dvh] w-[80px] bg-white border-r border-[#f2f2f2] flex-col items-center z-50">
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           className="flex items-center justify-center h-14 w-full border-b border-[#f2f2f2] hover:bg-[#f2f2f2] transition-colors"
@@ -168,7 +168,7 @@ export default function Navbar() {
       <div className="hidden md:block w-[80px] flex-shrink-0" />
 
       {/* Mobile spacer */}
-      <div className="md:hidden h-14" />
+      <div className="md:hidden h-14 w-full flex-shrink-0" />
     </>
   );
 }

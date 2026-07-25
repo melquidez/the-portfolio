@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Script from "next/script";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -17,13 +18,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased">
+      <Script id="vh-fix" strategy="beforeInteractive">
+        {`document.documentElement.style.setProperty("--rvh", window.innerHeight * 0.01 + "px")`}
+      </Script>
       <body className="min-h-full flex flex-col">
         <SmoothScroll />
-        <div className="flex flex-1">
+        <div className="flex flex-col md:flex-row flex-1">
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <div className="flex flex-col flex-1 min-w-0">
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
         </div>
-        <Footer />
       </body>
     </html>
   );

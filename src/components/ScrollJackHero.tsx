@@ -26,6 +26,20 @@ export default function ScrollJackHero({
 }: ScrollJackHeroProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
 
+  // Lock to initial viewport (sync script set --rvh before hydration)
+  const scrollHeight =
+    typeof document !== "undefined"
+      ? `${(parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue("--rvh")
+        ) || window.innerHeight * 0.01) * 400}px`
+      : "400vh";
+  const headingVhPx =
+    typeof document !== "undefined"
+      ? (parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue("--rvh")
+        ) || window.innerHeight * 0.01) * -100
+      : 0;
+
   const { scrollYProgress: headerScroll } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
@@ -35,17 +49,17 @@ export default function ScrollJackHero({
   const leftX = useTransform(headerScroll, [0, 0.7, 1], ["0vw", "-50vw", "-50vw"]);
   const rightX = useTransform(headerScroll, [0, 0.7, 1], ["0vw", "50vw", "50vw"]);
 
-  // Heading slides up off screen
-  const headingY = useTransform(headerScroll, [0, 0.1, 0.5, 0.55], ["0vh", "0vh", "-100vh", "-100vh"]);
+  // Heading slides up off screen (locked to initial viewport)
+  const headingY = useTransform(headerScroll, [0, 0.1, 0.5, 0.55], [0, 0, headingVhPx, headingVhPx]);
 
   // Tagline fades in tied to door progress
   const doorProgress = useTransform(headerScroll, [0, 0.7], [0, 1]);
   const taglineOpacity = useTransform(doorProgress, [0, 0.2, 0.5], [0, 0, 1]);
 
   return (
-    <section ref={sectionRef} className="relative bg-[#fcfcfc]" style={{ height: "400vh" }}>
+    <section ref={sectionRef} className="relative bg-[#fcfcfc]" style={{ height: scrollHeight }}>
       {/* Sticky container — image + tagline */}
-      <div className="sticky top-0 z-0 w-full h-screen overflow-hidden">
+      <div className="sticky top-0 z-0 w-full h-[100dvh] overflow-hidden">
         <Image
           src={bgImage}
           alt=""
@@ -97,12 +111,12 @@ export default function ScrollJackHero({
         >
           <div className="flex items-center gap-4">
             <span
-              className="font-[family-name:var(--font-display)] text-[100px] md:text-[160px] font-black leading-none"
+              className="font-[family-name:var(--font-display)] text-[clamp(60px,20vw,100px)] md:text-[160px] font-black leading-none"
               style={{ color: hashColor }}
             >
               #
             </span>
-            <h1 className="font-[family-name:var(--font-display)] text-7xl md:text-[160px] font-bold text-[#333] leading-none">
+            <h1 className="font-[family-name:var(--font-display)] text-[clamp(36px,12vw,72px)] md:text-[160px] font-bold text-[#333] leading-none">
               {heading}
             </h1>
           </div>
