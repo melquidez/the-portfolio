@@ -10,7 +10,6 @@ const navItems = [
   { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
   { label: "Blogs", href: "/blogs" },
-  { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -48,15 +47,6 @@ export default function Navbar() {
             MELQUIDEZ
           </span>
         </div>
-
-        <a
-          href="https://oldshen.lemonsqueezy.com/buy/8cab15b1-cb73-4dd3-be31-08bfa3dd7a26"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mx-2 mb-3 px-2 py-2 text-[10px] font-bold text-white bg-[#f55733] rounded-md hover:bg-[#d94a2b] transition-all text-center leading-tight tracking-wider uppercase"
-        >
-          Buy<br />Template
-        </a>
 
         <div className="flex flex-col items-center gap-2.5 pb-5">
           <a href="https://x.com/ShenDuncan" target="_blank" rel="noopener noreferrer" className="text-[#999] hover:text-[#f55733] transition-colors">
@@ -115,16 +105,6 @@ export default function Navbar() {
                 </motion.div>
               ))}
             </div>
-            <div className="p-4 border-t border-[#f2f2f2]">
-              <a
-                href="https://oldshen.lemonsqueezy.com/buy/8cab15b1-cb73-4dd3-be31-08bfa3dd7a26"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block w-full px-4 py-3 text-center text-sm font-bold text-white bg-[#f55733] rounded-md hover:bg-[#d94a2b] transition-colors uppercase tracking-wider"
-              >
-                Buy Template
-              </a>
-            </div>
           </motion.nav>
         )}
       </AnimatePresence>
@@ -155,14 +135,7 @@ export default function Navbar() {
         <Link href="/">
           <span className="font-[family-name:var(--font-display)] text-xl font-black text-[#333] tracking-tight">MELQUIDEZ</span>
         </Link>
-        <a
-          href="https://oldshen.lemonsqueezy.com/buy/8cab15b1-cb73-4dd3-be31-08bfa3dd7a26"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="px-3 py-1.5 text-[10px] font-bold text-white bg-[#f55733] rounded-md uppercase tracking-wider"
-        >
-          Buy
-        </a>
+        <div className="w-10" />
       </div>
 
       {/* MOBILE DROPDOWN - slides down from top bar */}
@@ -186,16 +159,6 @@ export default function Navbar() {
                   {item.label}
                 </Link>
               ))}
-              <div className="px-6 pt-3 pb-4 border-t border-[#f2f2f2] mt-2">
-                <a
-                  href="https://oldshen.lemonsqueezy.com/buy/8cab15b1-cb73-4dd3-be31-08bfa3dd7a26"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block w-full py-2.5 text-center text-sm font-bold text-white bg-[#f55733] rounded-md uppercase tracking-wider"
-                >
-                  Buy Template
-                </a>
-              </div>
             </div>
           </motion.div>
         )}
