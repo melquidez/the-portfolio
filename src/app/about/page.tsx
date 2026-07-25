@@ -262,7 +262,6 @@ export default function AboutPage() {
                 bgImage="/assets/images/29amBkkRhwTMnqGwWbRkfjBNCI_fb9f.jpg"
                 tagline="At the heart of every idea is a team that dares to ask, explore, and build together."
                 heading="about"
-                arcText="CREATE · IDEA · INSIGHT · SOLUTION ·"
             />
 
             {/* ===== WHO WE ARE ===== */}
