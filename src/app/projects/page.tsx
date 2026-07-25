@@ -237,32 +237,7 @@ export default function ProjectsPage() {
             ))}
           </div>
 
-          {/* Buy Template CTA */}
-          <ScrollReveal>
-            <div className="mt-16 text-center">
-              <a
-                href="https://oldshen.lemonsqueezy.com/buy/8cab15b1-cb73-4dd3-be31-08bfa3dd7a26"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 px-8 py-4 bg-[#333] text-white rounded-full font-bold text-sm tracking-[0.05em] uppercase hover:bg-[#f55733] transition-all duration-300 group"
-              >
-                Buy Template
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                >
-                  <path d="M7 17L17 7M7 7h10v10" />
-                </svg>
-              </a>
-            </div>
-          </ScrollReveal>
+
         </div>
       </section>
     </>

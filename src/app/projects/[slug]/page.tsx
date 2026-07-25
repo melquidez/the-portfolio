@@ -291,40 +291,7 @@ export default function ProjectDetailPage() {
         </div>
       </section>
 
-      {/* ===== Live Project CTA ===== */}
-      <section className="py-20 bg-[#333] text-center">
-        <div className="max-w-2xl mx-auto px-6">
-          <ScrollReveal>
-            <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-4xl font-bold text-white mb-4">
-              Want to see it live?
-            </h2>
-            <p className="text-white/60 text-lg mb-8 max-w-lg mx-auto">
-              Visit the live project to see the full experience in action.
-            </p>
-            <a
-              href="https://www.framer.com/@duncan/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-white text-[#333] rounded-full font-bold text-sm tracking-[0.05em] uppercase hover:bg-[#f55733] hover:text-white transition-all duration-300 group"
-            >
-              Live Project
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-              >
-                <path d="M7 17L17 7M7 7h10v10" />
-              </svg>
-            </a>
-          </ScrollReveal>
-        </div>
-      </section>
+
 
       {/* ===== Latest Projects ===== */}
       <section className="py-20 md:py-28 bg-[#f5f5f5]">
