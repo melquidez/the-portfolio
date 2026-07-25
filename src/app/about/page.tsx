@@ -265,7 +265,7 @@ export default function AboutPage() {
             />
 
             {/* ===== WHO WE ARE ===== */}
-            <section className="py-20 md:py-28 bg-white">
+            <section className="py-20 md:py-28 bg-white overflow-hidden">
                 <div className="max-w-7xl mx-auto px-6 md:px-16">
                     <ScrollReveal>
                         <p className="section-label flex items-center gap-2 mb-3">
@@ -276,6 +276,8 @@ export default function AboutPage() {
                             We are leading digital marketing agency
                         </h2>
                     </ScrollReveal>
+
+
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
                         <ScrollReveal direction="left">
@@ -329,6 +331,7 @@ export default function AboutPage() {
                             </p>
                         </ScrollReveal>
                     </div>
+
 
                     <StatsRow stats={stats} className="mt-16 mb-12" />
                     <LogoMarquee row1={companyLogosRow1} row2={companyLogosRow2} />

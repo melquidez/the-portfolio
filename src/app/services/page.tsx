@@ -130,7 +130,6 @@ export default function ServicesPage() {
                 bgImage="/assets/images/6GwrKzXzNodjRpfhql82bLNul1E_c015.jpeg"
                 tagline="Great work doesn't start with deliverables — it starts with shared purpose."
                 heading="services"
-                arcText="BRAND · DESIGN · BUILD · GROW ·"
             />
 
             {/* ===== What We Offer ===== */}
