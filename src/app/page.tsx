@@ -8,16 +8,16 @@ import Insights from "@/sections/Insights";
 import Contact from "@/sections/Contact";
 
 export default function Home() {
-  return (
-    <>
-      <Hero />
-      <Services />
-      <About />
-      <Projects />
-      <HowWeWork />
-      <Testimonials />
-      <Insights />
-      <Contact />
-    </>
-  );
+    return (
+        <>
+            <Hero />
+            <Services />
+            <About />
+            <Projects />
+            <HowWeWork />
+            <Testimonials />
+            <Insights />
+            <Contact />
+        </>
+    );
 }

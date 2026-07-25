@@ -5,28 +5,28 @@ import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 
 export const metadata: Metadata = {
-  title: "MELQUIDEZ — Creative Digital Studio",
-  description:
-    "Creative studio crafting impactful brands and websites with strategy, design, code, and marketing — built for modern businesses.",
+    title: "MELQUIDEZ — Creative Digital Studio",
+    description:
+        "Creative studio crafting impactful brands and websites with strategy, design, code, and marketing — built for modern businesses.",
 };
 
 export default function RootLayout({
-  children,
+    children,
 }: Readonly<{
-  children: React.ReactNode;
+    children: React.ReactNode;
 }>) {
-  return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">
-        <SmoothScroll />
-        <div className="flex flex-col md:flex-row flex-1">
-          <Navbar />
-          <div className="flex flex-col flex-1 min-w-0">
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
-        </div>
-      </body>
-    </html>
-  );
+    return (
+        <html lang="en" className="h-full antialiased">
+            <body className="min-h-full flex flex-col">
+                <SmoothScroll />
+                <div className="flex flex-col md:flex-row flex-1">
+                    <Navbar />
+                    <div className="flex flex-col flex-1 min-w-0">
+                        <main className="flex-1">{children}</main>
+                        <Footer />
+                    </div>
+                </div>
+            </body>
+        </html>
+    );
 }
