@@ -43,8 +43,7 @@ export default function Footer() {
                 { label: "Services", href: "/services" },
                 { label: "Projects", href: "/projects" },
                 { label: "Blogs", href: "/blogs" },
-                { label: "Pricing", href: "/pricing" },
-                { label: "Contact", href: "/contact" },
+                  { label: "Contact", href: "/contact" },
               ].map((link) => (
                 <Link
                   key={link.href}
@@ -89,26 +88,7 @@ export default function Footer() {
       <div className="border-t border-white/[0.06]">
         <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="text-white/30 text-xs font-light">
-            &copy; Copyright 2025. All Rights Reserved by{" "}
-            <a
-              href="https://www.framer.com/@duncan/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/50 hover:text-[#f55733] transition-colors"
-            >
-              oldshen
-            </a>
-          </p>
-          <p className="text-white/30 text-xs font-light">
-            Created by{" "}
-            <a
-              href="https://x.com/ShenDuncan"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/50 hover:text-[#f55733] transition-colors"
-            >
-              Duncan Shen
-            </a>
+            &copy; Copyright 2025. All Rights Reserved.
           </p>
         </div>
       </div>
