@@ -57,21 +57,21 @@ const steps = [
 function StepNumber({ num, accent, progress }: { num: string; accent: string; progress: number }) {
     return (
         <div className="relative flex items-center justify-center">
-            <svg className="absolute w-16 h-16 md:w-20 md:h-20" viewBox="0 0 80 80">
+            <svg className="absolute w-16 h-16 md:w-14 md:h-14" viewBox="0 0 84 84">
                 {/* Background ring */}
-                <circle cx="40" cy="40" r="36" fill="none" stroke="#f2f2f2" strokeWidth="2" />
+                <circle cx="42" cy="42" r="34" fill="none" stroke="#f2f2f2" strokeWidth="4" />
                 {/* Progress ring */}
                 <motion.circle
-                    cx="40"
-                    cy="40"
-                    r="36"
+                    cx="42"
+                    cy="42"
+                    r="34"
                     fill="none"
                     stroke={accent}
-                    strokeWidth="2.5"
+                    strokeWidth="4"
                     strokeLinecap="round"
-                    strokeDasharray={2 * Math.PI * 36}
-                    initial={{ strokeDashoffset: 2 * Math.PI * 36 }}
-                    animate={{ strokeDashoffset: 2 * Math.PI * 36 * (1 - progress) }}
+                    strokeDasharray={2 * Math.PI * 34}
+                    initial={{ strokeDashoffset: 2 * Math.PI * 34 }}
+                    animate={{ strokeDashoffset: 2 * Math.PI * 34 * (1 - progress) }}
                     style={{ transformOrigin: "center", rotate: "-90deg" }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
                 />
@@ -211,12 +211,12 @@ function ProcessStep({
 
                         {/* Detail tags */}
                         <ul className="space-y-2">
-                            {step.details.map((detail) => (
+                            {step.details.map((detail, detailIndex) => (
                                 <motion.li
                                     key={detail}
                                     initial={{ opacity: 0, x: -20 }}
                                     animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-                                    transition={{ duration: 0.4, delay: 0.5 + 0.1 * index }}
+                                    transition={{ duration: 0.4, delay: 0.5 + 0.1 * detailIndex }}
                                     className="flex items-center gap-3 text-sm"
                                 >
                                     <svg
