@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import SmoothScroll from "@/components/SmoothScroll";
+import RootClient from "./RootClient";
 
 export const metadata: Metadata = {
     title: "MELQUIDEZ — Creative Digital Studio",
@@ -18,14 +16,7 @@ export default function RootLayout({
     return (
         <html lang="en" className="h-full antialiased">
             <body className="min-h-full flex flex-col">
-                <SmoothScroll />
-                <div className="flex flex-col md:flex-row flex-1">
-                    <Navbar />
-                    <div className="flex flex-col flex-1 min-w-0">
-                        <main className="flex-1">{children}</main>
-                        <Footer />
-                    </div>
-                </div>
+                <RootClient>{children}</RootClient>
             </body>
         </html>
     );
