@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import SectionHeading from "@/components/SectionHeading";
+import DecoBlob from "@/components/DecoBlob";
 
 const posts = [
     {
@@ -30,7 +32,7 @@ const posts = [
 export default function Insights() {
     return (
         <section id="insights" className="py-28 md:py-36 bg-[#fcfcfc] relative overflow-hidden">
-            <div className="deco-blob w-[350px] h-[350px] right-[-150px] top-1/3 bg-[#5b7cfa]" />
+            <DecoBlob size="w-[350px] h-[350px]" position="right-[-150px] top-1/3" color="bg-[#5b7cfa]" />
 
             <div className="relative max-w-7xl mx-auto px-6 md:px-16">
                 {/* Header */}
@@ -39,25 +41,13 @@ export default function Insights() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
-                    className="mb-4"
-                >
-                    <p className="section-label flex items-center gap-2 mb-3">
-                        <span className="section-braces">{`{`}</span>
-                        Our Insights
-                        <span className="section-braces">{`}`}</span>
-                    </p>
-                </motion.div>
-
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.1 }}
                     className="mb-16"
                 >
-                    <h2 className="section-heading">
-                        Stay Ahead with the Latest in Digital Marketing
-                    </h2>
+                    <SectionHeading
+                        label="Our Insights"
+                        heading="Stay Ahead with the Latest in Digital Marketing"
+                        headingSize="lg"
+                    />
                 </motion.div>
 
                 {/* Cards */}

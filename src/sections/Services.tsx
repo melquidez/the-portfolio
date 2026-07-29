@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { services, type Service } from "@/lib/services";
+import SectionHeading from "@/components/SectionHeading";
 
 function ServiceCard({ s, i }: { s: Service; i: number }) {
     const [hovered, setHovered] = useState(false);
@@ -75,12 +76,10 @@ export default function Services() {
 
             <div className="relative max-w-7xl mx-auto px-6 md:px-16">
                 <div className="mb-16 md:mb-20">
-                    <div className="flex items-center gap-2 mb-3">
-                        <span className="font-[family-name:var(--font-display)] text-xs font-extrabold text-[#cfcfcf]">{`{`}</span>
-                        <span className="font-[family-name:var(--font-display)] text-xs font-extrabold tracking-[0.1em] uppercase" style={{ color: '#f55733' }}>Our Services</span>
-                        <span className="font-[family-name:var(--font-display)] text-xs font-extrabold text-[#cfcfcf]">{`}`}</span>
-                    </div>
-                    <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-5xl lg:text-6xl font-light text-[#333] leading-[1.1] max-w-3xl">Explore what we can do for you</h2>
+                    <SectionHeading
+                        label="Our Services"
+                        heading="Explore what we can do for you"
+                    />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">

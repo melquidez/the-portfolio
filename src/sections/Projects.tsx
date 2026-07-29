@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
+import SectionHeading from "@/components/SectionHeading";
 
 
 const featuredProjects = [
@@ -74,19 +75,12 @@ export default function Projects() {
             <div className="max-w-7xl mx-auto px-6 md:px-16">
                 {/* Header */}
                 <ScrollReveal>
-                    <p className="section-label flex items-center gap-2 mb-3">
-                        <span className="section-braces">{`{`}</span>
-                        Featured Projects
-                        <span className="section-braces">{`}`}</span>
-                    </p>
-                </ScrollReveal>
-
-                <ScrollReveal delay={0.1}>
-                    <div className="mb-16">
-                        <h2 className="section-heading">
-                            Showcasing Our Most Impactful Work
-                        </h2>
-                    </div>
+                    <SectionHeading
+                        label="Featured Projects"
+                        heading="Showcasing Our Most Impactful Work"
+                        headingSize="lg"
+                        className="mb-16"
+                    />
                 </ScrollReveal>
 
                 {/* Featured Project Cards */}

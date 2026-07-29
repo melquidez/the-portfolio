@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
 import ScrollJackHero from "@/components/ScrollJackHero";
+import SectionHeading from "@/components/SectionHeading";
 import { services, type Service } from "@/lib/services";
 import HowWeWork from "@/sections/HowWeWork";
 
@@ -136,22 +137,12 @@ export default function ServicesPage() {
             <section className="py-20 md:py-28 bg-white">
                 <div className="max-w-7xl mx-auto px-6 md:px-16">
                     <ScrollReveal>
-                        <p className="section-label flex items-center gap-2 mb-3">
-                            <span className="section-braces">{`{`}</span>What I Offer
-                            <span className="section-braces">{`}`}</span>
-                        </p>
-                        <h2 className="section-heading mb-4">
-                            Capabilities Across the Full Spectrum
-                        </h2>
-                    </ScrollReveal>
-
-                    <ScrollReveal delay={0.1}>
-                        <p className="font-[family-name:var(--font-display)] text-base md:text-lg font-light text-[#757575] leading-relaxed max-w-2xl mb-16">
-                            I bring a rare combination: design precision from years in print, 
-                            technical depth from building production web apps, and strategic 
-            thinking from full-time marketing work. These aren&apos;t separate 
-            services — they&apos;re different lenses on the same problem.
-                        </p>
+                        <SectionHeading
+                            label="What I Offer"
+                            heading="Capabilities Across the Full Spectrum"
+                            subheading="I bring a rare combination: design precision from years in print, technical depth from building production web apps, and strategic thinking from full-time marketing work. These aren't separate services — they're different lenses on the same problem."
+                            className="mb-16"
+                        />
                     </ScrollReveal>
 
                     {/* Service cards */}
@@ -170,13 +161,12 @@ export default function ServicesPage() {
             <section className="py-20 md:py-28 bg-[#fcfcfc]">
                 <div className="max-w-4xl mx-auto px-6 md:px-16 text-center">
                     <ScrollReveal>
-                        <p className="section-label flex items-center justify-center gap-2 mb-3">
-                            <span className="section-braces">{`{`}</span>Where I&apos;m Headed
-                            <span className="section-braces">{`}`}</span>
-                        </p>
-                        <h2 className="section-heading mb-6">
-                            Bridging AI &amp; Marketing
-                        </h2>
+                        <SectionHeading
+                            label="Where I'm Headed"
+                            heading="Bridging AI &amp; Marketing"
+                            center
+                            className="mb-0"
+                        />
                         <p className="font-[family-name:var(--font-display)] text-base md:text-lg font-light text-[#757575] leading-relaxed max-w-2xl mx-auto mb-4">
                             I&apos;m actively exploring how artificial intelligence can transform 
                             marketing workflows — from content generation and personalization 

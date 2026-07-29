@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import ScrollReveal from "@/components/ScrollReveal";
+import SectionHeading from "@/components/SectionHeading";
+import DecoBlob from "@/components/DecoBlob";
 
 const steps = [
     {
@@ -289,38 +291,18 @@ export default function HowWeWork() {
                 />
             </motion.div>
 
-            {/* Floating decor blobs */}
-            <div className="deco-blob w-[300px] h-[300px] left-[-100px] bottom-1/3 bg-[#f55733]" />
-            <div className="deco-blob w-[200px] h-[200px] right-[-50px] top-1/4 bg-[#5b7cfa]" />
+            <DecoBlob size="w-[300px] h-[300px]" position="left-[-100px] bottom-1/3" color="bg-[#f55733]" />
+            <DecoBlob size="w-[200px] h-[200px]" position="right-[-50px] top-1/4" color="bg-[#5b7cfa]" />
 
             <div className="relative max-w-6xl mx-auto px-6 md:px-16">
                 {/* Header */}
                 <ScrollReveal>
-                    <div className="flex items-center gap-2 mb-2">
-                        <span className="font-[family-name:var(--font-display)] text-xs font-extrabold text-[#cfcfcf]">
-                            {`{`}
-                        </span>
-                        <span className="font-[family-name:var(--font-display)] text-xs font-extrabold tracking-[0.1em] uppercase text-[#545454]">
-                            How We Work
-                        </span>
-                        <span className="font-[family-name:var(--font-display)] text-xs font-extrabold text-[#cfcfcf]">
-                            {`}`}
-                        </span>
-                    </div>
-                </ScrollReveal>
-
-                <ScrollReveal delay={0.1}>
-                    <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-5xl lg:text-6xl font-light text-[#333] leading-[1.1] mb-4">
-                        Strategic Steps to Impactful Results
-                    </h2>
-                </ScrollReveal>
-
-                <ScrollReveal delay={0.15}>
-                    <p className="font-[family-name:var(--font-display)] text-base md:text-lg font-light text-[#757575] leading-relaxed max-w-2xl mb-16 md:mb-20">
-                        From initial conversation to long-term success — our proven process
-                        ensures every project is built on strategy, creativity, and
-                        precision.
-                    </p>
+                    <SectionHeading
+                        label="How We Work"
+                        heading="Strategic Steps to Impactful Results"
+                        subheading="From initial conversation to long-term success — our proven process ensures every project is built on strategy, creativity, and precision."
+                        className="mb-16 md:mb-20"
+                    />
                 </ScrollReveal>
 
                 {/* Process Steps with Timeline */}

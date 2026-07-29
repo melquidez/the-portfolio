@@ -7,6 +7,8 @@ import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
 import ScrollJackHero from "@/components/ScrollJackHero";
 import AboutBio, { AboutHeading } from "@/components/AboutBio";
+import SectionHeading from "@/components/SectionHeading";
+import DecoBlob from "@/components/DecoBlob";
 
 // ===== Journey milestones =====
 const milestones = [
@@ -452,37 +454,17 @@ export default function AboutPage() {
 
             {/* ===== MY JOURNEY ===== */}
             <section className="py-20 md:py-28 bg-[#fcfcfc] relative overflow-hidden">
-                <div className="deco-blob w-[300px] h-[300px] left-[-100px] bottom-1/3 bg-[#f55733]" />
-                <div className="deco-blob w-[200px] h-[200px] right-[-50px] top-1/4 bg-[#5b7cfa]" />
+                <DecoBlob size="w-[300px] h-[300px]" position="left-[-100px] bottom-1/3" color="bg-[#f55733]" />
+                <DecoBlob size="w-[200px] h-[200px]" position="right-[-50px] top-1/4" color="bg-[#5b7cfa]" />
 
                 <div className="relative max-w-6xl mx-auto px-6 md:px-16">
                     <ScrollReveal>
-                        <div className="flex items-center gap-2 mb-2">
-                            <span className="font-[family-name:var(--font-display)] text-xs font-extrabold text-[#cfcfcf]">
-                                {`{`}
-                            </span>
-                            <span className="font-[family-name:var(--font-display)] text-xs font-extrabold tracking-[0.1em] uppercase text-[#545454]">
-                                My Journey
-                            </span>
-                            <span className="font-[family-name:var(--font-display)] text-xs font-extrabold text-[#cfcfcf]">
-                                {`}`}
-                            </span>
-                        </div>
-                    </ScrollReveal>
-
-                    <ScrollReveal delay={0.1}>
-                        <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-5xl lg:text-6xl font-light text-[#333] leading-[1.1] mb-4">
-                            A Decade of Making Things
-                        </h2>
-                    </ScrollReveal>
-
-                    <ScrollReveal delay={0.15}>
-                        <p className="font-[family-name:var(--font-display)] text-base md:text-lg font-light text-[#757575] leading-relaxed max-w-2xl mb-16 md:mb-20">
-                            My path wasn&apos;t linear. It was driven by <strong>pure curiosity</strong> — from 
-                            HTML in Notepad to Photoshop freelancing, from printing presses to 
-                            full-time marketing, always chasing the question: &ldquo;How does this 
-                            work, and how can I use it?&rdquo;
-                        </p>
+                        <SectionHeading
+                            label="My Journey"
+                            heading="A Decade of Making Things"
+                            subheading='My path wasn&apos;t linear. It was driven by pure curiosity — from HTML in Notepad to Photoshop freelancing, from printing presses to full-time marketing, always chasing the question: "How does this work, and how can I use it?"'
+                            className="mb-16 md:mb-20"
+                        />
                     </ScrollReveal>
 
                     <div ref={timelineRef} className="relative">
@@ -511,21 +493,12 @@ export default function AboutPage() {
             <section className="py-20 md:py-28 bg-white">
                 <div className="max-w-7xl mx-auto px-6 md:px-16">
                     <ScrollReveal>
-                        <p className="section-label flex items-center gap-2 mb-3">
-                            <span className="section-braces">{`{`}</span>What I Do
-                            <span className="section-braces">{`}`}</span>
-                        </p>
-                        <h2 className="section-heading mb-6">
-                            Skills Across the Full Spectrum
-                        </h2>
-                    </ScrollReveal>
-
-                    <ScrollReveal delay={0.1}>
-                        <p className="font-[family-name:var(--font-display)] text-base md:text-lg font-light text-[#757575] leading-relaxed max-w-2xl mb-16">
-                            I don&apos;t fit neatly into a single box. That&apos;s the point. These are 
-                            the disciplines I move between — and the connections between them 
-                            are where the real value lives.
-                        </p>
+                        <SectionHeading
+                            label="What I Do"
+                            heading="Skills Across the Full Spectrum"
+                            subheading="I don't fit neatly into a single box. That's the point. These are the disciplines I move between — and the connections between them are where the real value lives."
+                            className="mb-16"
+                        />
                     </ScrollReveal>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">

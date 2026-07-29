@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
 import ScrollJackHero from "@/components/ScrollJackHero";
+import SectionHeading from "@/components/SectionHeading";
 
 const featuredProjects = [
     {
@@ -86,19 +87,12 @@ export default function ProjectsPage() {
             <section className="py-20 md:py-28 bg-[#fcfcfc] relative overflow-hidden">
                 <div className="max-w-7xl mx-auto px-6 md:px-16">
                     <ScrollReveal>
-                        <p className="section-label flex items-center gap-2 mb-3">
-                            <span className="section-braces">{`{`}</span>
-                            Featured Projects
-                            <span className="section-braces">{`}`}</span>
-                        </p>
-                    </ScrollReveal>
-
-                    <ScrollReveal delay={0.1}>
-                        <div className="mb-14">
-                            <h2 className="section-heading">
-                                Showcasing Our Most Impactful Work
-                            </h2>
-                        </div>
+                        <SectionHeading
+                            label="Featured Projects"
+                            heading="Showcasing Our Most Impactful Work"
+                            headingSize="lg"
+                            className="mb-14"
+                        />
                     </ScrollReveal>
 
                     {/* Featured cards grid */}

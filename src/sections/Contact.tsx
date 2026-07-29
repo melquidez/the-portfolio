@@ -1,11 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
+import SectionHeading from "@/components/SectionHeading";
+import DecoBlob from "@/components/DecoBlob";
 
 export default function Contact() {
     return (
         <section id="contact" className="py-28 md:py-36 bg-white relative overflow-hidden">
-            <div className="deco-blob w-[400px] h-[400px] bottom-[-100px] left-[-100px] bg-[#f55733]" />
+            <DecoBlob size="w-[400px] h-[400px]" position="bottom-[-100px] left-[-100px]" color="bg-[#f55733]" />
 
             <div className="relative max-w-7xl mx-auto px-6 md:px-16">
                 {/* Header */}
@@ -14,25 +16,13 @@ export default function Contact() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
-                    className="mb-4"
-                >
-                    <p className="section-label flex items-center gap-2 mb-3">
-                        <span className="section-braces">{`{`}</span>
-                        Get in touch
-                        <span className="section-braces">{`}`}</span>
-                    </p>
-                </motion.div>
-
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.1 }}
                     className="mb-14"
                 >
-                    <h2 className="section-heading">
-                        Let&apos;s Build Something Together
-                    </h2>
+                    <SectionHeading
+                        label="Get in touch"
+                        heading="Let&apos;s Build Something Together"
+                        headingSize="lg"
+                    />
                 </motion.div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-1 gap-12 lg:gap-20">

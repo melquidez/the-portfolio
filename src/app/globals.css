@@ -110,15 +110,6 @@ html.lenis body {
   box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.1);
 }
 
-/* Decorative floating element */
-.deco-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  pointer-events: none;
-  opacity: 0.06;
-}
-
 /* Animated underline */
 .link-underline {
   position: relative;

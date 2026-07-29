@@ -1,3 +1,4 @@
+import SectionHeading from "@/components/SectionHeading";
 import StatsRow from "@/components/StatsRow";
 
 const stats = [
@@ -9,16 +10,12 @@ const stats = [
 
 export function AboutHeading() {
     return (
-        <>
-            <p className="section-label flex items-center gap-2 mb-3">
-                <span className="section-braces">{`{`}</span>
-                Who I Am
-                <span className="section-braces">{`}`}</span>
-            </p>
-            <h2 className="section-heading mb-16">
-                Creative. Developer. Growth Strategist.
-            </h2>
-        </>
+        <SectionHeading
+            label="Who I Am"
+            heading="Creative. Developer. Growth Strategist."
+            headingSize="lg"
+            className="mb-16"
+        />
     );
 }
 
