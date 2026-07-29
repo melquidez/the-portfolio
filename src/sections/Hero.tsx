@@ -5,14 +5,15 @@ import { motion, useScroll, useTransform } from "framer-motion";
 
 export default function Hero() {
     const sectionRef = useRef<HTMLElement>(null);
-    const [isMobile, setIsMobile] = useState(false);
+    const [isMobile, setIsMobile] = useState(
+        typeof window !== "undefined" ? window.innerWidth < 768 : false
+    );
 
     // Lock slide to initial viewport (svh — small viewport, stable on iOS)
     const slidePx =
         typeof window !== "undefined" ? window.innerHeight * -0.6 : 0;
 
     useEffect(() => {
-        setIsMobile(window.innerWidth < 768);
         const handleResize = () => setIsMobile(window.innerWidth < 768);
         window.addEventListener("resize", handleResize);
         return () => window.removeEventListener("resize", handleResize);
@@ -24,8 +25,12 @@ export default function Hero() {
     });
 
     // Desktop: slide left | Mobile: slide up (using locked pixel values)
+    // Output range must use consistent units: "0vw" (string) for x-axis,
+    // 0 (number) for y-axis — framer-motion can't interpolate between
+    // "0vw" and a pixel number on the y-axis.
     const slideValue = isMobile ? slidePx : "-60vw";
-    const textX = useTransform(scrollYProgress, [0, 0.6, 1], ["0vw", slideValue, slideValue]);
+    const outputStart = isMobile ? 0 : "0vw";
+    const textX = useTransform(scrollYProgress, [0, 0.6, 1], [outputStart, slideValue, slideValue]);
     const textOpacity = useTransform(scrollYProgress, [0, 0.5, 0.65, 1], [1, 1, 0, 0]);
 
     return (
@@ -35,7 +40,8 @@ export default function Hero() {
             style={{ height: "200svh" }}
         >
             {/* FULL BACKGROUND VIDEO - sticky */}
-            <div className="sticky top-0 z-0 w-full h-[100dvh] overflow-hidden">
+            {/* Needs to be 100vh */}
+            <div className="sticky top-0 z-0 w-full h-[100vh] overflow-hidden">
                 <video
                     autoPlay
                     muted
@@ -69,16 +75,18 @@ export default function Hero() {
                                     <path d="M 18.214 0 L 15.786 0 L 15.786 14.068 L 5.838 4.121 L 4.121 5.838 L 14.068 15.786 L 0 15.786 L 0 18.214 L 14.068 18.214 L 4.121 28.162 L 5.838 29.879 L 15.786 19.931 L 15.786 34 L 18.214 34 L 18.214 19.931 L 28.162 29.879 L 29.879 28.162 L 19.931 18.214 L 34 18.214 L 34 15.786 L 19.931 15.786 L 29.879 5.838 L 28.162 4.121 L 18.214 14.068 Z" fill="#f55733" />
                                 </svg>
                                 <p className="font-[family-name:var(--font-display)] text-[10px] md:text-xs font-extrabold tracking-[0.2em] uppercase text-[#545454]">
-                                    We are digital design
+                                    Creative · Developer · Growth Strategist
                                 </p>
                             </div>
 
-                            <h1 className="font-[family-name:var(--font-display)] text-5xl sm:text-7xl md:text-[150px] lg:text-[180px] font-extrabold leading-[0.8] text-[#333] tracking-tight">
-                                creators
+                            <h1 className="font-[family-name:var(--font-display)] text-5xl sm:text-7xl md:text-[150px] lg:text-[160px] font-extrabold leading-[0.8] text-[#333] tracking-tight">
+                                melquidez
+                                <span className="text-accent text-[50px] md:text-[94px] font-[family-name:var(--font-sans)]">.</span>
                             </h1>
 
                             <p className="mt-3 md:mt-5 max-w-md font-[family-name:var(--font-display)] text-sm md:text-lg font-light text-[#545454] leading-relaxed">
-                                From Concept to Creation &mdash; Beautiful design has the power to captivate audiences
+                                Bridging design, code, and brand strategy to build digital 
+                                experiences that actually move businesses forward.
                             </p>
                         </div>
                     </div>

@@ -12,10 +12,10 @@ import LogoMarquee, {
 } from "@/components/LogoMarquee";
 
 const stats = [
-    { label: "Years Experience", target: 8 },
-    { label: "Projects Done", target: 200 },
-    { label: "Happy Clients", target: 150 },
-    { label: "Satisfied Clients", target: 99, suffix: "%" },
+    { label: "Years Experience", target: 10 },
+    { label: "Graphics Done", target: 100, suffix: "+" },
+    { label: "Web Projects", target: 10, suffix: "+" },
+    { label: "Marketing", target: 3, suffix: "yr" },
 ];
 
 export default function About() {
@@ -46,13 +46,14 @@ export default function About() {
                 {/* Heading with horizontal parallax */}
                 <motion.div style={{ x: headingX }} className="mb-16">
                     <h2 className="section-heading">
-                        We are leading digital marketing agency
+                        From pixels to strategy — a one-person studio
                     </h2>
                 </motion.div>
 
                 {/* Content grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
                     {/* Left column - about image */}
+
                     <ScrollReveal direction="left">
                         <div className="relative">
                             <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-xl shadow-black/5">
@@ -77,14 +78,30 @@ export default function About() {
                         <div className="flex items-center gap-3 mb-4">
                             <div className="w-8 h-[2px] bg-[#f55733]" />
                             <span className="font-[family-name:var(--font-display)] text-sm font-semibold text-[#333] uppercase tracking-wider">
-                                Our story
+                                My story
                             </span>
                         </div>
 
+                        <p className="text-body mb-6">
+                            I&apos;m <strong>Melquidez Lazaro</strong> — a multi-disciplinary creative and 
+                            marketing professional with over a decade of experience spanning 
+                            graphic design, web development, and brand growth strategy.
+                        </p>
+
+                        <p className="text-body mb-6">
+                            I started in <strong>graphic design</strong>, learning the craft of product 
+                            development with a deep understanding of printing rules and production. 
+                            That foundation taught me how design translates from screen to shelf. 
+                            From there, I moved into <strong>freelance development</strong> — building complete 
+                            web experiences from UI/UX through frontend and backend.
+                        </p>
+
                         <p className="text-body mb-10">
-                            At MELQUIDEZ Studio, we specialize in crafting custom web solutions,
-                            including branding, web design, development, and marketing, tailored to
-                            meet your business needs.
+                            Today, I work full-time in <strong>marketing, focused on growth strategy</strong>. 
+                            But I never stopped being a builder. I&apos;m endlessly curious about how 
+                            <strong> AI and emerging technology</strong> can bridge the gap between creative 
+                            execution and marketing intelligence — and that&apos;s exactly where MELQUIDEZ 
+                            lives: at the intersection of <strong>craft, code, and strategy</strong>.
                         </p>
 
                         {/* Stats */}
@@ -98,7 +115,7 @@ export default function About() {
                                 href="/about"
                                 className="inline-flex items-center gap-2 px-6 py-3 bg-[#f55733] text-white rounded-full text-sm font-bold hover:bg-[#d94a2b] transition-all"
                             >
-                                Learn More About Us
+                                Read My Full Story
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                                     <path d="M5 12h14M12 5l7 7-7 7" />
                                 </svg>

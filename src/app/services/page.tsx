@@ -128,7 +128,7 @@ export default function ServicesPage() {
             {/* ===== Hero ===== */}
             <ScrollJackHero
                 bgImage="/assets/images/6GwrKzXzNodjRpfhql82bLNul1E_c015.jpeg"
-                tagline="Great work doesn't start with deliverables — it starts with shared purpose."
+                tagline="The most interesting work happens where disciplines collide — design, code, and strategy in one craft."
                 heading="services"
             />
 
@@ -137,19 +137,20 @@ export default function ServicesPage() {
                 <div className="max-w-7xl mx-auto px-6 md:px-16">
                     <ScrollReveal>
                         <p className="section-label flex items-center gap-2 mb-3">
-                            <span className="section-braces">{`{`}</span>What We Offer
+                            <span className="section-braces">{`{`}</span>What I Offer
                             <span className="section-braces">{`}`}</span>
                         </p>
                         <h2 className="section-heading mb-4">
-                            Services Built Around Your Goals
+                            Capabilities Across the Full Spectrum
                         </h2>
                     </ScrollReveal>
 
                     <ScrollReveal delay={0.1}>
                         <p className="font-[family-name:var(--font-display)] text-base md:text-lg font-light text-[#757575] leading-relaxed max-w-2xl mb-16">
-                            From brand identity to full-scale digital marketing — every
-                            service is designed to move your business forward with clarity and
-                            impact.
+                            I bring a rare combination: design precision from years in print, 
+                            technical depth from building production web apps, and strategic 
+            thinking from full-time marketing work. These aren&apos;t separate 
+            services — they&apos;re different lenses on the same problem.
                         </p>
                     </ScrollReveal>
 
@@ -165,26 +166,31 @@ export default function ServicesPage() {
             {/* ===== How We Work ===== */}
             <HowWeWork />
 
-            {/* ===== CTA ===== */}
-            <section className="py-20 md:py-28 bg-white">
+            {/* ===== AI & Tech Bridge ===== */}
+            <section className="py-20 md:py-28 bg-[#fcfcfc]">
                 <div className="max-w-4xl mx-auto px-6 md:px-16 text-center">
                     <ScrollReveal>
                         <p className="section-label flex items-center justify-center gap-2 mb-3">
-                            <span className="section-braces">{`{`}</span>Let&apos;s Build
+                            <span className="section-braces">{`{`}</span>Where I&apos;m Headed
                             <span className="section-braces">{`}`}</span>
                         </p>
                         <h2 className="section-heading mb-6">
-                            Ready to Bring Your Vision to Life?
+                            Bridging AI &amp; Marketing
                         </h2>
-                        <p className="font-[family-name:var(--font-display)] text-base md:text-lg font-light text-[#757575] leading-relaxed max-w-xl mx-auto mb-10">
-                            Every great project starts with a conversation. Tell us what
-                            you&apos;re building — we&apos;ll show you how we can help.
+                        <p className="font-[family-name:var(--font-display)] text-base md:text-lg font-light text-[#757575] leading-relaxed max-w-2xl mx-auto mb-4">
+                            I&apos;m actively exploring how artificial intelligence can transform 
+                            marketing workflows — from content generation and personalization 
+                            to campaign optimization and predictive analytics.
+                        </p>
+                        <p className="font-[family-name:var(--font-display)] text-base md:text-lg font-light text-[#757575] leading-relaxed max-w-2xl mx-auto mb-10">
+                            The lines between creative, technical, and strategic work are 
+                            blurring. I want to be at the front of that curve.
                         </p>
                         <Link
                             href="/contact"
                             className="inline-flex items-center gap-2 px-8 py-4 bg-[#f55733] text-white rounded-full text-sm font-bold hover:bg-[#d94a2b] transition-all hover:shadow-lg hover:shadow-[#f55733]/20"
                         >
-                            Start a Conversation
+                            Let&apos;s Talk
                             <svg
                                 width="16"
                                 height="16"
