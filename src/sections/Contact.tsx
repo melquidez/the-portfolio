@@ -26,40 +26,7 @@ export default function Contact() {
                 </motion.div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-1 gap-12 lg:gap-20">
-                    {/* Left - Quote */}
-                    {/* <motion.div
-                        initial={{ opacity: 0, x: -30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                    >
-                        <div className="bg-gradient-to-br from-[#fcfcfc] to-[#f8f8f8] rounded-2xl p-8 border border-[#eee] h-full">
-                            <div className="flex items-center gap-4 mb-5">
-                                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#f55733] to-[#d94a2b] flex items-center justify-center shadow-lg shadow-[#f55733]/20">
-                                    <span className="font-[family-name:var(--font-display)] text-lg font-bold text-white">
-                                        ML
-                                    </span>
-                                </div>
-                                <div>
-                                    <p className="font-[family-name:var(--font-display)] text-base font-bold text-[#333]">
-                                        Melquidez Lazaro
-                                    </p>
-                                    <p className="text-sm text-[#757575]">CEO, MELQUIDEZ</p>
-                                </div>
-                            </div>
-                            <div className="relative">
-                                <span className="absolute -top-2 -left-1 text-4xl text-[#f55733] opacity-10 font-serif leading-none">
-                                    &ldquo;
-                                </span>
-                                <p className="text-[#545454] text-sm leading-relaxed italic relative z-10 pl-4 border-l-2 border-[#f55733]/30">
-                                    At MELQUIDEZ, we believe in building meaningful digital experiences.
-                                    If you ever have questions or need guidance, I&apos;m always here to
-                                    support you. Your success is our mission &mdash; let&apos;s create
-                                    something incredible together.
-                                </p>
-                            </div>
-                        </div>
-                    </motion.div> */}
+
 
                     {/* Contact details + Form */}
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
@@ -70,15 +37,15 @@ export default function Contact() {
                             viewport={{ once: true }}
                             transition={{ duration: 0.6 }}
                         >
-                            <div className="flex items-center gap-3 mb-6">
+                            {/* <div className="flex items-center gap-3 mb-6">
                                 <div className="w-8 h-[2px] bg-[#f55733]" />
                                 <span className="font-[family-name:var(--font-display)] text-sm font-semibold text-[#333] uppercase tracking-wider">
                                     Get in touch
                                 </span>
-                            </div>
+                            </div> */}
 
                             <p className="font-[family-name:var(--font-display)] text-base md:text-lg font-light text-[#545454] leading-relaxed mb-10 max-w-md">
-                                Whether you need a brand identity, a full website, or a growth 
+                                Whether you need a brand identity, a full website, or a growth
                                 strategy — I&apos;d love to hear about what you&apos;re building.
                             </p>
 
