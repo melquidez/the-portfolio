@@ -90,69 +90,63 @@ export default function ProjectCard({
 }: ProjectCardProps) {
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6, delay: index * 0.1 }}
-        >
-            <Link
-                href={`/projects/${slug}`}
-                className="group block relative overflow-hidden rounded-[40px] bg-white border border-[#eee] transition-all duration-500 hover:shadow-2xl hover:shadow-black/5"
-            >
-                {/* Image */}
-                <div className="relative w-full aspect-[16/11] overflow-hidden bg-[#f5f5f5] rounded-t-[40px]">
-                    <Image
-                        src={`/assets/images/${image}`}
-                        alt={title}
-                        fill
-                        className="object-cover transition-all duration-700 group-hover:scale-105"
-                    />
-                    {/* Color gradient overlay on hover */}
-                    <div
-                        className="absolute inset-0 opacity-0 group-hover:opacity-15 transition-opacity duration-500"
-                        style={{ background: `linear-gradient(135deg, ${color} 0%, transparent 60%)` }}
-                    />
 
-                    {/* Hover arrow button */}
-                    <div className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/90 backdrop-blur-sm shadow-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-                        <svg
-                            width="20"
-                            height="20"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="w-5 h-5"
-                            style={{ color: color }}
-                        >
-                            <path d="M7 17L17 7M7 7h10v10" />
-                        </svg>
-                    </div>
+        <Link
+            href={`/projects/${slug}`}
+            className="group block relative overflow-hidden rounded-[40px] bg-white transition-all duration-500 hover:shadow-2xl hover:shadow-black/5"
+        >
+            {/* Card fills the whole container — image + overlay */}
+            <div className="relative w-full min-h-[70vh] md:min-h-[75vh] overflow-hidden bg-[#f5f5f5]">
+                <Image
+                    src={`/assets/images/${image}`}
+                    alt={title}
+                    fill
+                    className="object-cover transition-all duration-700 group-hover:scale-105"
+                />
+                {/* Dark gradient overlay at bottom for text readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+
+                {/* Color gradient overlay on hover */}
+                <div
+                    className="absolute inset-0 opacity-0 group-hover:opacity-15 transition-opacity duration-500"
+                    style={{ background: `linear-gradient(135deg, ${color} 0%, transparent 60%)` }}
+                />
+
+                {/* Hover arrow button */}
+                <div className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/90 backdrop-blur-sm shadow-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+                    <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="w-5 h-5"
+                        style={{ color: color }}
+                    >
+                        <path d="M7 17L17 7M7 7h10v10" />
+                    </svg>
                 </div>
 
-                {/* Content */}
-                <div className="p-6 md:p-7">
+                {/* Overlay content at bottom */}
+                <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
                     <div className="flex items-center gap-2 mb-2">
                         <span
-                            className="w-2 h-2 rounded-full flex-shrink-0"
-                            style={{ background: color }}
-                        />
-                        <p
-                            className="text-[11px] font-bold uppercase tracking-[0.2em]"
-                            style={{ color: color }}
+                            className="px-2.5 py-1 text-[12px] font-bold uppercase tracking-[0.15em] rounded-full"
+                            style={{ background: `${color}dd`, color: '#fff' }}
                         >
                             {category}
-                        </p>
+                        </span>
                     </div>
-                    <h3 className="font-[family-name:var(--font-display)] text-2xl md:text-[28px] font-bold text-[#333] group-hover:text-[#f55733] transition-colors duration-300">
+                    <h3 className="font-[family-name:var(--font-display)] text-3xl md:text-[42px] font-bold text-white group-hover:text-white transition-colors duration-300 leading-tight">
                         {title}
                     </h3>
                 </div>
-            </Link>
-        </motion.div>
+            </div>
+        </Link>
+
     )
 
 }

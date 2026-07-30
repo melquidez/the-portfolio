@@ -2,7 +2,8 @@
 
 import ScrollReveal from "@/components/ScrollReveal";
 import SectionHeading from "@/components/SectionHeading";
-import ProjectCard, { ProjectStack } from "@/components/ProjectCard";
+import { ProjectStack } from "@/components/ProjectCard";
+import ProjectStickyStack from "@/components/ProjectStickyStack";
 
 
 const featuredProjects = [
@@ -69,53 +70,47 @@ const moreProjects = [
 
 export default function Projects() {
     return (
-        <section id="projects" className="py-28 md:py-36 bg-[#fcfcfc] relative overflow-hidden">
-            <div className="max-w-7xl mx-auto px-6 md:px-16">
-                {/* Header */}
-                <ScrollReveal>
-                    <SectionHeading
-                        label="Featured Projects"
-                        heading="Showcasing Most Impactful Work"
-                        headingSize="lg"
-                        className="mb-16"
-                    />
-                </ScrollReveal>
-
-                {/* Featured Project Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-24">
-                    {featuredProjects.map((project, i) => (
-                        <ProjectCard
-                            index={i}
-                            key={project.slug}
-                            category={project.category}
-                            title={project.title}
-                            slug={project.slug}
-                            color={project.color}
-                            image={project.image} />
-                    ))}
+        <>
+            {/* Header — inside overflow-hidden safe wrapper */}
+            <section className="bg-[#fcfcfc] relative overflow-hidden">
+                <div className="pt-28 md:pt-36 max-w-7xl mx-auto px-6 md:px-16">
+                    <ScrollReveal>
+                        <SectionHeading
+                            label="Featured Projects"
+                            heading="Showcasing Most Impactful Work"
+                            headingSize="lg"
+                            className="mb-16"
+                        />
+                    </ScrollReveal>
                 </div>
+            </section>
 
+            {/* Sticky scroll stack — NO overflow-hidden ancestor */}
+            <ProjectStickyStack projects={featuredProjects} />
 
-                {/* More Projects */}
-                <ScrollReveal>
-                    <div className="mb-10">
-                        <h2 className="section-heading text-2xl md:text-3xl">More Projects</h2>
+            {/* More Projects */}
+            <section className="pb-28 md:pb-36 bg-[#fcfcfc] relative overflow-hidden">
+                <div className="max-w-7xl mx-auto px-6 md:px-16">
+                    <ScrollReveal>
+                        <div className="mb-10">
+                            <h2 className="section-heading text-2xl md:text-3xl">More Projects</h2>
+                        </div>
+                    </ScrollReveal>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                        {moreProjects.map((project, i) => (
+                            <ProjectStack
+                                index={i}
+                                key={project.slug}
+                                category={project.category}
+                                title={project.title}
+                                slug={project.slug}
+                                image={project.image}
+                                year={project.year} />
+                        ))}
                     </div>
-                </ScrollReveal>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                    {moreProjects.map((project, i) => (
-                        <ProjectStack
-                            index={i}
-                            key={project.slug}
-                            category={project.category}
-                            title={project.title}
-                            slug={project.slug}
-                            image={project.image}
-                            year={project.year} />
-                    ))}
                 </div>
-            </div>
-        </section>
+            </section>
+        </>
     );
 }
