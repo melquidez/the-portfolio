@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { resolveImage } from "@/lib/image";
 
 
 interface ProjectCardProps {
@@ -41,7 +42,7 @@ export function ProjectStack({
                 {/* Thumbnail */}
                 <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-xl overflow-hidden bg-[#f5f5f5] flex-shrink-0">
                     <Image
-                        src={`/assets/images/${image}`}
+                        src={resolveImage(image)}
                         alt={title}
                         fill
                         className="object-cover transition-all duration-500 group-hover:scale-110"
@@ -98,7 +99,7 @@ export default function ProjectCard({
             {/* Card fills the whole container — image + overlay */}
             <div className="relative w-full min-h-[70vh] md:min-h-[75vh] overflow-hidden bg-[#f5f5f5]">
                 <Image
-                    src={`/assets/images/${image}`}
+                    src={resolveImage(image)}
                     alt={title}
                     fill
                     className="object-cover transition-all duration-700 group-hover:scale-105"

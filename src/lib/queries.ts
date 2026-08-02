@@ -1,0 +1,124 @@
+import { groq } from "next-sanity";
+
+/** All projects, ordered: featured first, then by sort order, then title. */
+export const allProjectsQuery = groq`
+  *[_type == "project"] | order(featured desc, order asc, title asc) {
+    _id,
+    title,
+    "slug": slug.current,
+    category,
+    color,
+    subtitle,
+    description,
+    heroImage,
+    client,
+    industry,
+    year,
+    duration,
+    objective,
+    challenge,
+    result,
+    resultStat,
+    featured,
+    order
+  }
+`;
+
+/** Lightweight project list for cards (no long-form fields). */
+export const projectCardsQuery = groq`
+  *[_type == "project"] | order(featured desc, order asc, title asc) {
+    "slug": slug.current,
+    category,
+    title,
+    color,
+    heroImage,
+    year,
+    featured,
+  }
+`;
+
+/** All project slugs (for generateStaticParams). */
+export const allProjectSlugsQuery = groq`
+  *[_type == "project"] { "slug": slug.current }
+`;
+
+/** A single project by slug. */
+export const projectBySlugQuery = groq`
+  *[_type == "project" && slug.current == $slug][0] {
+    _id,
+    title,
+    "slug": slug.current,
+    category,
+    color,
+    subtitle,
+    description,
+    heroImage,
+    client,
+    industry,
+    year,
+    duration,
+    objective,
+    challenge,
+    result,
+    resultStat
+  }
+`;
+
+/** All published posts, newest first. */
+export const allPostsQuery = groq`
+  *[_type == "post"] | order(date desc) {
+    _id,
+    title,
+    "slug": slug.current,
+    date,
+    category,
+    color,
+    excerpt,
+    coverImage,
+    "body": body
+  }
+`;
+
+/** All post slugs (for generateStaticParams). */
+export const allPostSlugsQuery = groq`
+  *[_type == "post"] { "slug": slug.current }
+`;
+
+/** A single post by slug (with full body blocks). */
+export const postBySlugQuery = groq`
+  *[_type == "post" && slug.current == $slug][0] {
+    _id,
+    title,
+    "slug": slug.current,
+    date,
+    category,
+    color,
+    excerpt,
+    coverImage,
+    body
+  }
+`;
+
+/** All services, ordered by the `order` field. */
+export const allServicesQuery = groq`
+  *[_type == "service"] | order(order asc, title asc) {
+    _id,
+    title,
+    subtitle,
+    color,
+    desc,
+    skills,
+    iconName,
+    order
+  }
+`;
+
+/** Site settings singleton. */
+export const siteSettingsQuery = groq`
+  *[_type == "siteSettings"][0] {
+    siteName,
+    contactEmail,
+    tagline,
+    aboutTeaser
+  }
+`;

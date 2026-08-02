@@ -1,0 +1,67 @@
+import type { SanityImageSource } from "@sanity/image-url";
+
+/** Shape of a project as consumed by the UI. */
+export interface Project {
+  _id: string;
+  title: string;
+  slug: string;
+  category: string;
+  color: string;
+  subtitle?: string;
+  description?: string;
+  heroImage?: SanityImageSource;
+  client?: string;
+  industry?: string;
+  year?: string;
+  duration?: string;
+  objective?: string;
+  challenge?: string;
+  result?: string;
+  resultStat?: string;
+  featured?: boolean;
+  order?: number;
+}
+
+/** Lightweight project fields for lists / cards. */
+export interface ProjectCardData {
+  slug: string;
+  category: string;
+  title: string;
+  color?: string;
+  image?: SanityImageSource;
+  year?: string;
+  featured?: boolean;
+}
+
+/** Shape of a service as consumed by the UI. */
+export interface ServiceData {
+  _id: string;
+  title: string;
+  subtitle?: string;
+  color: string;
+  desc?: string;
+  skills?: string[];
+  iconName?: string; // branding | web | dev | growth
+  order?: number;
+}
+
+/** Shape of a blog post / insight. */
+export interface PostData {
+  _id: string;
+  title: string;
+  slug: string;
+  date?: string;
+  category?: string;
+  color?: string;
+  excerpt?: string;
+  coverImage?: SanityImageSource;
+  body?: unknown; // portable text blocks, rendered with PortableText
+}
+
+/** Site-wide settings (singleton). */
+export interface SiteSettings {
+  siteName?: string;
+  contactEmail?: string;
+  tagline?: string;
+  aboutTeaser?: string;
+}

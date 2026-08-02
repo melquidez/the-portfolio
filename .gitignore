@@ -43,6 +43,8 @@ next-env.d.ts
 
 # Custom
 
-#public/assets/images/
-
+# Ignore unused media in public/assets (placeholders/variants/dead fonts).
+# The ~34 files the site ACTUALLY uses are force-added explicitly (see
+# scripts/track-used-assets.mjs) so they deploy to Vercel without bloat.
+# Never add new files to public/ and expect them to deploy — force-add them.
 public/

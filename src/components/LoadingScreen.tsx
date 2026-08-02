@@ -37,7 +37,6 @@ const ASSETS_TO_PRELOAD: string[] = [
     "/assets/images/TpZ2CrtmA37AVPZojolRnAczbQ8.jpg",
     "/assets/images/MlufJeWUmaLTDOPjyglgkEbHdQ.jpg",
     "/assets/images/xmKml0E7v2iBI4zbbj0yVccaQwg_2463.jpeg",
-    "/assets/images/8pko4g12TPx6mCqPn9HmJmu8CzA_eb53.jpg",
     // About page
     "/assets/images/5yyiq2tkZSescxjDzYMQnk1n8E_d2c3.jpg",
     "/assets/images/63bZ92C1IACgwkpUtZ6XhJIjGLo_22b4.jpg",
@@ -47,15 +46,8 @@ const ASSETS_TO_PRELOAD: string[] = [
     "/assets/images/IjJbAwaA1ZLyEKeoY7Rt34gi8_10c7.svg",
     "/assets/images/kx7i9t6VjfxyzohOBwWoVkPs_d503.svg",
     "/assets/images/37G2nkRQW6auGI2Hd79xjRiKWfc_84e3.svg",
-    // Featured projects (homepage & /projects)
-    "/assets/images/w08JBQPFYIq2vr4OfcD9W6vxEug_cb89.jpeg",
-    "/assets/images/2nWXrWvPxxMHSpsOkNYf8KjzP7Q_6091.jpeg",
-    "/assets/images/z3w3mzmmWHurhiPeiQFkXc5XPgU_acaf.jpeg",
-    // More projects
-    "/assets/images/RzBOpbFyAywEXNkFbMTKVhq44_5998.jpg",
-    "/assets/images/NbFTTP3LTcQw2s8139xTJnscc_190a.jpeg",
-    "/assets/images/PF25XS5yYHguqGbVYQvOMwsfKj8_93f6.jpg",
-    "/assets/images/ulKDNEgiDhhUyFNYTa4R0eyWjdE_4879.jpeg",
+    // Featured projects serve from the Sanity CDN (uploaded heroes);
+    // they are no longer local files, so they are not preloaded here.
     // Insights hero
     "/assets/images/6GwrKzXzNodjRpfhql82bLNul1E_c015.jpeg",
     "/assets/images/29amBkkRhwTMnqGwWbRkfjBNCI_fb9f.jpg",
