@@ -18,9 +18,11 @@ export function resolveImage(
 ): string {
   if (!image) return "";
 
-  // Plain local filename → serve from /assets/images/
+  // Plain string: could be a full URL, an absolute path, or a bare local filename.
   if (typeof image === "string") {
-    if (image.startsWith("/")) return image; // already a path or URL
+    // Already an absolute URL (https://...) or a path starting with / → use as-is.
+    if (image.startsWith("/") || /^[a-z]+:\/\//i.test(image)) return image;
+    // Bare local filename → serve from /assets/images/
     return `/assets/images/${image}`;
   }
 
