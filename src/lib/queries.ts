@@ -122,3 +122,14 @@ export const siteSettingsQuery = groq`
     aboutTeaser
   }
 `;
+
+/** Page metadata (SEO + social) for a single page, keyed by slug. */
+export const pageMetadataQuery = groq`
+  *[_type == "pageMetadata" && slug == $slug][0] {
+    title,
+    description,
+    ogTitle,
+    ogDescription,
+    ogImage,
+  }
+`;

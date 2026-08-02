@@ -1,14 +1,19 @@
 import ScrollJackHero from "@/components/ScrollJackHero";
 import Projects from "@/sections/Projects";
 import type { Metadata } from "next";
+import { fetchSanity } from "@/lib/sanity";
+import { pageMetadataQuery } from "@/lib/queries";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Projects & Case Studies",
-  description:
-    "A selection of work spanning branding, web design, development, and marketing — from launch campaigns and e-commerce builds to product identities and full platforms.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const meta = await fetchSanity(pageMetadataQuery, { slug: "projects" });
+  return buildPageMetadata(meta as never, {
+    description:
+      "A selection of work spanning branding, web design, development, and marketing.",
+  });
+}
 
 export default function ProjectsPage() {
     return (

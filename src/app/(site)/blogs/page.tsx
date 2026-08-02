@@ -5,14 +5,18 @@ import { fetchSanity } from "@/lib/sanity";
 import { allPostsQuery } from "@/lib/queries";
 import { formatDate } from "@/lib/format";
 import type { PostData } from "@/lib/types";
-
-export const metadata: Metadata = {
-  title: "Blog",
-  description:
-    "Notes on AI, creative workflows, and growth strategy — from the mind of Melquidez Lazaro, where design, code, and marketing meet.",
-};
+import { pageMetadataQuery } from "@/lib/queries";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const meta = await fetchSanity(pageMetadataQuery, { slug: "blog" });
+  return buildPageMetadata(meta as never, {
+    description:
+      "Notes on AI, creative workflows, and growth strategy from Melquidez Lazaro — where design, code, and marketing meet.",
+  });
+}
 
 export default async function BlogsPage() {
   const posts = await fetchSanity<PostData[]>(allPostsQuery);

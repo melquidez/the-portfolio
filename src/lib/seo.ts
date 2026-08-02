@@ -1,0 +1,63 @@
+import type { Metadata } from "next";
+import type { SanityImageSource } from "@sanity/image-url";
+import { resolveImage } from "@/lib/image";
+
+/** Raw pageMetadata document from Sanity. */
+export interface PageMetaData {
+  slug?: string;
+  title?: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: SanityImageSource | string;
+}
+
+/**
+ * Build a Next.js Metadata object (SEO + social) from a Sanity
+ * pageMetadata doc, falling back to sensible defaults.
+ *
+ * Handles:
+ *  - Browser tab title (uses the root layout's template "%s — MELQUIDEZ")
+ *  - Meta description
+ *  - Open Graph (Facebook/LinkedIn/etc.): og:title, og:description, og:image
+ *  - X / Twitter: twitter:card, twitter:title, twitter:description, twitter:image
+ */
+export function buildPageMetadata(
+  meta: PageMetaData | null | undefined,
+  fallback: { title?: string; description?: string } = {},
+  siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://the-portfolio-one-flame.vercel.app",
+): Metadata {
+  const title = meta?.title || fallback.title || "MELQUIDEZ";
+  const description =
+    meta?.description || fallback.description || undefined;
+  const ogTitle = meta?.ogTitle || title;
+  const ogDescription = meta?.ogDescription || description;
+  const ogImage = meta?.ogImage ? resolveImage(meta.ogImage) : undefined;
+  // absolute URL for social previews (they don't resolve relative paths)
+  const absoluteOgImage = ogImage?.startsWith("http")
+    ? ogImage
+    : ogImage
+      ? `${siteUrl}${ogImage}`
+      : undefined;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title: ogTitle,
+      description: ogDescription,
+      url: siteUrl,
+      siteName: "MELQUIDEZ",
+      type: "website",
+      images: absoluteOgImage
+        ? [{ url: absoluteOgImage, width: 1200, height: 630, alt: ogTitle }]
+        : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle,
+      description: ogDescription,
+      images: absoluteOgImage ? [absoluteOgImage] : undefined,
+    },
+  };
+}

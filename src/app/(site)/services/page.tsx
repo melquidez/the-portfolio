@@ -8,14 +8,18 @@ import { fetchSanity } from "@/lib/sanity";
 import { allServicesQuery } from "@/lib/queries";
 import type { ServiceData } from "@/lib/types";
 import type { Metadata } from "next";
+import { pageMetadataQuery } from "@/lib/queries";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "Full-spectrum capabilities — branding & print design, web design & UI/UX, full-stack development, and growth marketing. Design precision from print, technical depth from production apps, strategic thinking from marketing.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const meta = await fetchSanity(pageMetadataQuery, { slug: "services" });
+  return buildPageMetadata(meta as never, {
+    description:
+      "Full-spectrum capabilities — branding & print design, web design & UI/UX, full-stack development, and growth marketing.",
+  });
+}
 
 export default async function ServicesPage() {
   const services = await fetchSanity<ServiceData[]>(allServicesQuery);
