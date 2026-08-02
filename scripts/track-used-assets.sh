@@ -20,9 +20,22 @@ const hero=["/assets/images/8pko4g12TPx6mCqPn9HmJmu8CzA_eb53.jpg","/assets/image
 for(const p of paths){ if(!hero.includes(p)) process.stdout.write(p+"\n"); }
 ')
 
-echo "Force-adding $(printf '%s\n' "${USED[@]}" | grep -c .) used public assets..."
+echo "Force-adding $(printf '%s\n' "${USED[@]}" | grep -c .) used public assets…"
 for f in "${USED[@]}"; do
   [ -f "public$f" ] && git add -f "public$f"
+done
+
+# About page "My Journey" images (hardcoded local assets on the /about page).
+# Kept separate from LoadingScreen because they are not preloaded there.
+JOURNEY_IMAGES=(
+  w2FmcyGiPZYmAcFpbkNNeO3Js.jpg
+  hTjT0Ge5LRSHnKAHwO04a4AWwJ0_d17c.jpg
+  Ehe1vw9hMmZYp7mqlDMbJjOE_d040.jpg
+  1090ywzoHuKh0bmPPJb81QQzRI.jpg
+  xEUHhQjoLxe4rWAKw9xE8rNsLDQ.jpg
+)
+for img in "${JOURNEY_IMAGES[@]}"; do
+  [ -f "public/assets/images/$img" ] && git add -f "public/assets/images/$img"
 done
 
 echo "Also commit the studio/manifest/seed tooling (no secrets):"
