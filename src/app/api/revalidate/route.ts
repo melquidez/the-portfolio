@@ -2,63 +2,60 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
 /**
- * Sanity webhook receiver.
+ * Sanity webhook receiver — triggers ISR revalidation so published
+ * content appears on the live site within seconds (no rebuild).
  *
- * When you publish/unpublish a document in the Sanity Studio, Sanity POSTs
- * here (if configured). We revalidate the routes that serve that content so
- * the live site updates within seconds — no rebuild, no redeploy.
- *
- * Protected by a shared secret set via SANITY_WEBHOOK_SECRET.
+ * Protected by a shared secret set via `SANITY_WEBHOOK_SECRET`.
+ * The Sanity webhook sends it in the `Authorization: Bearer <secret>`
+ * header (best practice). We also accept it as a `secret` field in the
+ * body for convenience.
  */
 export async function POST(req: NextRequest) {
-  const secret = process.env.SANITY_WEBHOOK_SECRET;
-  if (!secret) {
+  const expected = process.env.SANITY_WEBHOOK_SECRET;
+  if (!expected) {
     return NextResponse.json(
-      { message: "SANITY_WEBHOOK_SECRET not set" },
+      { ok: false, message: "SANITY_WEBHOOK_SECRET not set" },
       { status: 500 },
     );
   }
 
-  // Validate the shared secret (passed via the request body or header).
   const body = await req.json().catch(() => ({}));
-  const authHeader = req.headers.get("authorization") ?? "";
-  const token = authHeader.startsWith("Bearer ")
-    ? authHeader.slice(7)
-    : body.secret ?? "";
 
-  if (token !== secret) {
-    return NextResponse.json({ message: "Invalid secret" }, { status: 401 });
+  // Accept secret from Authorization: Bearer <secret> header or body.secret.
+  const authHeader = req.headers.get("authorization") ?? "";
+  const fromHeader = authHeader.startsWith("Bearer ")
+    ? authHeader.slice(7).trim()
+    : "";
+  const fromBody = typeof body.secret === "string" ? body.secret : "";
+
+  if (!fromHeader && !fromBody) {
+    return NextResponse.json({ ok: false }, { status: 401 });
+  }
+  if (fromHeader !== expected && fromBody !== expected) {
+    return NextResponse.json({ ok: false }, { status: 401 });
   }
 
   const docType = body._type ?? body.sanity?.documentType;
-
   try {
-    // Revalidate the paths that serve Sanity content. Invalidate the
-    // shared tag too so any query tagged the same way refreshes.
-    // (Next 16 requires a cache-life profile as the 2nd arg.)
+    // Invalidate the tagged Sanity queries + the sections that serve them.
     revalidateTag("sanity", "seconds");
-    revalidatePath("/");
-    revalidatePath("/projects");
-    revalidatePath("/blogs");
-    revalidatePath("/services");
+    revalidatePath("/", "page");
+    revalidatePath("/projects", "page");
+    revalidatePath("/blogs", "page");
+    revalidatePath("/services", "page");
 
-    // For individual docs, revalidate their detail route.
+    // Revalidate the specific detail route for the changed document.
     if (docType === "project") {
       const slug = body.slug?.current ?? body.title;
-      if (slug) revalidatePath(`/projects/${slug}`);
-      revalidatePath("/projects");
+      if (slug) revalidatePath(`/projects/${slug}`, "page");
     } else if (docType === "post") {
       const slug = body.slug?.current ?? body.title;
-      if (slug) revalidatePath(`/blogs/${slug}`);
-      revalidatePath("/blogs");
+      if (slug) revalidatePath(`/blogs/${slug}`, "page");
     }
 
     return NextResponse.json({ revalidated: true, now: Date.now() });
   } catch (err) {
     const message = err instanceof Error ? err.message : "unknown error";
-    return NextResponse.json(
-      { revalidated: false, message },
-      { status: 500 },
-    );
+    return NextResponse.json({ revalidated: false, message }, { status: 500 });
   }
 }
