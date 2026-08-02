@@ -9,6 +9,7 @@ import ScrollJackHero from "@/components/ScrollJackHero";
 import AboutBio, { AboutHeading } from "@/components/AboutBio";
 import SectionHeading from "@/components/SectionHeading";
 import DecoBlob from "@/components/DecoBlob";
+import { resolveImage } from "@/lib/image";
 
 // ===== Journey milestones =====
 const milestones = [
@@ -50,13 +51,13 @@ const milestones = [
             {
                 title: "Kindred Space",
                 slug: "kindred-space",
-                image: "NbFTTP3LTcQw2s8139xTJnscc_190a.jpeg",
+                image: "https://cdn.sanity.io/images/rtvrncn0/production/35bf854ff4cfdcb4dc430dacf35dfdc53267b1c7-1199x670.jpg?auto=format",
                 category: "Development",
             },
             {
                 title: "VistaHaven",
                 slug: "vistahaven",
-                image: "RzBOpbFyAywEXNkFbMTKVhq44_5998.jpg",
+                image: "https://cdn.sanity.io/images/rtvrncn0/production/47304ea5b172032c045cd9056cc4ca561abfe3fe-1920x1081.jpg?auto=format",
                 category: "Web Design",
             },
         ],
@@ -72,13 +73,13 @@ const milestones = [
             {
                 title: "Glow Theory",
                 slug: "glow-theory",
-                image: "PF25XS5yYHguqGbVYQvOMwsfKj8_93f6.jpg",
+                image: "https://cdn.sanity.io/images/rtvrncn0/production/c56b2b6278e6c6388672ea0536fa4a2c2ebf6d2a-1920x1080.jpg?auto=format",
                 category: "Branding",
             },
             {
                 title: "Built to Last",
                 slug: "built-to-last",
-                image: "ulKDNEgiDhhUyFNYTa4R0eyWjdE_4879.jpeg",
+                image: "https://cdn.sanity.io/images/rtvrncn0/production/ba52833448220e1854c853584dae11d1ec968dd1-1200x800.jpg?auto=format",
                 category: "Development",
             },
         ],
@@ -278,7 +279,7 @@ function JourneyStep({
                         className="relative overflow-hidden rounded-2xl bg-[#f5f5f5] aspect-[4/3] shadow-lg shadow-black/5 group"
                     >
                         <Image
-                            src={`/assets/images/${m.image}`}
+                            src={resolveImage(m.image)}
                             alt={m.title}
                             fill
                             className="object-cover transition-all duration-700 group-hover:scale-105"
@@ -366,7 +367,7 @@ function JourneyStep({
                                             }}
                                         >
                                             <Image
-                                                src={`/assets/images/${p.image}`}
+                                                src={resolveImage(p.image)}
                                                 alt={p.title}
                                                 fill
                                                 className="object-cover transition-all duration-500 group-hover:scale-105"
