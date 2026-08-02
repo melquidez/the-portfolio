@@ -1,11 +1,11 @@
-import { client } from "@/lib/sanity";
+import { fetchSanity } from "@/lib/sanity";
 import { allServicesQuery } from "@/lib/queries";
 import ServiceCard from "@/components/ServiceCard";
 import SectionHeading from "@/components/SectionHeading";
 import type { ServiceData } from "@/lib/types";
 
 export default async function Services() {
-  const services = await client.fetch<ServiceData[]>(allServicesQuery);
+  const services = await fetchSanity<ServiceData[]>(allServicesQuery);
 
   return (
     <section id="services" className="relative bg-[#fcfcfc] py-28 md:py-36">

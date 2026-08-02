@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import SectionHeading from "@/components/SectionHeading";
 import InsightCard from "@/components/InsightCard";
-import { client } from "@/lib/sanity";
+import { fetchSanity } from "@/lib/sanity";
 import { allPostsQuery } from "@/lib/queries";
 import { formatDate } from "@/lib/format";
 import type { PostData } from "@/lib/types";
@@ -11,8 +11,10 @@ export const metadata: Metadata = {
   description: "Insights and articles from our team.",
 };
 
+export const revalidate = 60;
+
 export default async function BlogsPage() {
-  const posts = await client.fetch<PostData[]>(allPostsQuery);
+  const posts = await fetchSanity<PostData[]>(allPostsQuery);
 
   return (
     <section className="py-28 md:py-36 bg-[#fcfcfc] min-h-screen relative overflow-hidden">

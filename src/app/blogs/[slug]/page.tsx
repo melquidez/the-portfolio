@@ -4,14 +4,17 @@ import type { Metadata } from "next";
 import { PortableText } from "@portabletext/react";
 import ScrollReveal from "@/components/ScrollReveal";
 import { allPostSlugsQuery, postBySlugQuery } from "@/lib/queries";
-import { client } from "@/lib/sanity";
+import { fetchSanity } from "@/lib/sanity";
 import { resolveImage } from "@/lib/image";
 import { formatDate } from "@/lib/format";
+import type { PostData } from "@/lib/types";
 
 export async function generateStaticParams() {
-  const slugs = await client.fetch<{ slug: string }[]>(allPostSlugsQuery);
+  const slugs = await fetchSanity<{ slug: string }[]>(allPostSlugsQuery);
   return slugs.map((s) => ({ slug: s.slug }));
 }
+
+export const revalidate = 60;
 
 export async function generateMetadata({
   params,
@@ -19,7 +22,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await client.fetch(postBySlugQuery, { slug });
+  const post = await fetchSanity<PostData>(postBySlugQuery, { slug });
   if (!post) return { title: "Post Not Found" };
   return {
     title: `${post.title} — MELQUIDEZ Blog`,
@@ -33,7 +36,7 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = await client.fetch(postBySlugQuery, { slug });
+  const post = await fetchSanity<PostData>(postBySlugQuery, { slug });
 
   if (!post) {
     return (

@@ -2,13 +2,13 @@ import ScrollReveal from "@/components/ScrollReveal";
 import SectionHeading from "@/components/SectionHeading";
 import { ProjectStack } from "@/components/ProjectCard";
 import ProjectStickyStack from "@/components/ProjectStickyStack";
-import { client } from "@/lib/sanity";
+import { fetchSanity } from "@/lib/sanity";
 import { projectCardsQuery } from "@/lib/queries";
 import { resolveImage } from "@/lib/image";
 import type { ProjectCardData } from "@/lib/types";
 
 export default async function Projects() {
-  const projects = await client.fetch<ProjectCardData[]>(projectCardsQuery);
+  const projects = await fetchSanity<ProjectCardData[]>(projectCardsQuery);
 
   // Featured → sticky scroll stack (first N flagged featured)
   const featured = projects

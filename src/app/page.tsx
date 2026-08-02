@@ -6,6 +6,8 @@ import HowWeWork from "@/sections/HowWeWork";
 import Insights from "@/sections/Insights";
 import Contact from "@/sections/Contact";
 
+export const revalidate = 60;
+
 export default function Home() {
     return (
         <>

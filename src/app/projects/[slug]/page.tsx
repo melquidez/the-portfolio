@@ -3,17 +3,19 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import ScrollReveal from "@/components/ScrollReveal";
 import MountReveal from "@/components/MountReveal";
-import { client } from "@/lib/sanity";
+import { fetchSanity } from "@/lib/sanity";
 import { projectBySlugQuery, projectCardsQuery } from "@/lib/queries";
 import { resolveImage } from "@/lib/image";
 import { allProjectSlugsQuery } from "@/lib/queries";
-import type { ProjectCardData } from "@/lib/types";
+import type { Project, ProjectCardData } from "@/lib/types";
 
 // Generate static paths for every project (for SSG at build time).
 export async function generateStaticParams() {
-  const slugs = await client.fetch<{ slug: string }[]>(allProjectSlugsQuery);
+  const slugs = await fetchSanity<{ slug: string }[]>(allProjectSlugsQuery);
   return slugs.map((s) => ({ slug: s.slug }));
 }
+
+export const revalidate = 60;
 
 export async function generateMetadata({
   params,
@@ -21,7 +23,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = await client.fetch(projectBySlugQuery, { slug });
+  const project = await fetchSanity<Project>(projectBySlugQuery, { slug });
   if (!project) return { title: "Project Not Found" };
   return {
     title: `${project.title} — MELQUIDEZ`,
@@ -35,8 +37,8 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = await client.fetch(projectBySlugQuery, { slug });
-  const all = await client.fetch<ProjectCardData[]>(projectCardsQuery);
+  const project = await fetchSanity<Project>(projectBySlugQuery, { slug });
+  const all = await fetchSanity<ProjectCardData[]>(projectCardsQuery);
 
   if (!project) {
     return (

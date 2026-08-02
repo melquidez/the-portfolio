@@ -4,12 +4,14 @@ import ScrollJackHero from "@/components/ScrollJackHero";
 import SectionHeading from "@/components/SectionHeading";
 import HowWeWork from "@/sections/HowWeWork";
 import ServiceDetailCard from "@/components/ServiceDetailCard";
-import { client } from "@/lib/sanity";
+import { fetchSanity } from "@/lib/sanity";
 import { allServicesQuery } from "@/lib/queries";
 import type { ServiceData } from "@/lib/types";
 
+export const revalidate = 60;
+
 export default async function ServicesPage() {
-  const services = await client.fetch<ServiceData[]>(allServicesQuery);
+  const services = await fetchSanity<ServiceData[]>(allServicesQuery);
 
   return (
     <div className="bg-[#fcfcfc]">

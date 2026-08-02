@@ -1,4 +1,5 @@
 import type { SanityImageSource } from "@sanity/image-url";
+import type { PortableTextBlock } from "next-sanity";
 
 /** Shape of a project as consumed by the UI. */
 export interface Project {
@@ -55,7 +56,7 @@ export interface PostData {
   color?: string;
   excerpt?: string;
   coverImage?: SanityImageSource;
-  body?: unknown; // portable text blocks, rendered with PortableText
+  body?: PortableTextBlock[]; // portable text rich-content blocks
 }
 
 /** Site-wide settings (singleton). */

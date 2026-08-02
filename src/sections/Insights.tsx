@@ -3,13 +3,13 @@ import SectionHeading from "@/components/SectionHeading";
 import DecoBlob from "@/components/DecoBlob";
 import InsightCard from "@/components/InsightCard";
 import ScrollReveal from "@/components/ScrollReveal";
-import { client } from "@/lib/sanity";
+import { fetchSanity } from "@/lib/sanity";
 import { allPostsQuery } from "@/lib/queries";
 import { formatDate } from "@/lib/format";
 import type { PostData } from "@/lib/types";
 
 export default async function Insights() {
-  const posts = await client.fetch<PostData[]>(allPostsQuery);
+  const posts = await fetchSanity<PostData[]>(allPostsQuery);
 
   return (
     <section id="insights" className="py-28 md:py-36 bg-[#fcfcfc] relative overflow-hidden">

@@ -1,6 +1,8 @@
 import ScrollJackHero from "@/components/ScrollJackHero";
 import Projects from "@/sections/Projects";
 
+export const revalidate = 60;
+
 export default function ProjectsPage() {
     return (
         <>
