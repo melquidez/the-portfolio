@@ -28,7 +28,7 @@ export interface ProjectCardData {
   category: string;
   title: string;
   color?: string;
-  image?: SanityImageSource;
+  heroImage?: SanityImageSource;
   year?: string;
   featured?: boolean;
 }

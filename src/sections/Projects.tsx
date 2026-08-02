@@ -18,7 +18,7 @@ export default async function Projects() {
       title: p.title,
       slug: p.slug,
       color: p.color || "#f55733",
-      image: resolveImage(p.image),
+      image: resolveImage(p.heroImage),
     }));
 
   // Everything else → "More Projects" grid
@@ -29,7 +29,7 @@ export default async function Projects() {
       category: p.category,
       title: p.title,
       slug: p.slug,
-      image: resolveImage(p.image),
+      image: resolveImage(p.heroImage),
     }));
 
   return (

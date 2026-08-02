@@ -66,7 +66,7 @@ export default async function ProjectDetailPage({
       slug: p.slug,
       category: p.category,
       title: p.title,
-      image: resolveImage(p.image),
+      image: resolveImage(p.heroImage),
       color: p.color || "#f55733",
     }));
 
