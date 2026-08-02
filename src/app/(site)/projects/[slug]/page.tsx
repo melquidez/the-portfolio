@@ -26,7 +26,7 @@ export async function generateMetadata({
   const project = await fetchSanity<Project>(projectBySlugQuery, { slug });
   if (!project) return { title: "Project Not Found" };
   return {
-    title: `${project.title} — MELQUIDEZ`,
+    title: project.title,
     description: project.subtitle || project.description || undefined,
   };
 }

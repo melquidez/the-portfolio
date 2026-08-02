@@ -7,8 +7,9 @@ import { formatDate } from "@/lib/format";
 import type { PostData } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Blog — MELQUIDEZ",
-  description: "Insights and articles from our team.",
+  title: "Blog",
+  description:
+    "Notes on AI, creative workflows, and growth strategy — from the mind of Melquidez Lazaro, where design, code, and marketing meet.",
 };
 
 export const revalidate = 60;

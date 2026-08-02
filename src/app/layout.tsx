@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MELQUIDEZ — Creative Digital Studio",
+  title: {
+    default: "MELQUIDEZ — Creative · Developer · Growth Strategist",
+    template: "%s — MELQUIDEZ",
+  },
   description:
-    "Creative studio crafting impactful brands and websites with strategy, design, code, and marketing — built for modern businesses.",
+    "MELQUIDEZ is Melquidez Lazaro — a self-taught designer, full-stack developer, and growth strategist in one. Design, code, and marketing as one integrated way of thinking, with AI and automation woven in at every layer.",
 };
 
 /**

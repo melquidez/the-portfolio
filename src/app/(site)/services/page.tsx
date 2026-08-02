@@ -7,8 +7,15 @@ import ServiceDetailCard from "@/components/ServiceDetailCard";
 import { fetchSanity } from "@/lib/sanity";
 import { allServicesQuery } from "@/lib/queries";
 import type { ServiceData } from "@/lib/types";
+import type { Metadata } from "next";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "Services",
+  description:
+    "Full-spectrum capabilities — branding & print design, web design & UI/UX, full-stack development, and growth marketing. Design precision from print, technical depth from production apps, strategic thinking from marketing.",
+};
 
 export default async function ServicesPage() {
   const services = await fetchSanity<ServiceData[]>(allServicesQuery);

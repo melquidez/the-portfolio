@@ -25,7 +25,7 @@ export async function generateMetadata({
   const post = await fetchSanity<PostData>(postBySlugQuery, { slug });
   if (!post) return { title: "Post Not Found" };
   return {
-    title: `${post.title} — MELQUIDEZ Blog`,
+    title: post.title,
     description: post.excerpt || undefined,
   };
 }
