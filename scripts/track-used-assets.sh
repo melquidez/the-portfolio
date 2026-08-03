@@ -41,4 +41,14 @@ done
 echo "Also commit the studio/manifest/seed tooling (no secrets):"
 git add scripts/hero-assets.json 2>/dev/null || true
 
+# Favicon set + web manifest (public/ is git-ignored, so force-add them).
+for f in favicon.ico apple-touch-icon.png favicon-16x16.png favicon-32x32.png android-chrome-192x192.png android-chrome-512x512.png site.webmanifest; do
+  [ -f "public/$f" ] && git add -f "public/$f"
+done
+
+# Brand logos (used in Navbar: full wordmark + monogram, dark variants).
+for f in logo-dark.svg logo-white.svg logo-m-dark.svg logo-m-white.svg; do
+  [ -f "public/assets/brand/$f" ] && git add -f "public/assets/brand/$f"
+done
+
 echo "Done. Run: git status"
