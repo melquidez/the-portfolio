@@ -13,9 +13,9 @@
   --color-white: #fff;
   --color-dark: #333;
   --color-error: #ed0707;
-  --font-sans: "Inter", "Geist", system-ui, sans-serif;
-  --font-display: "Archivo", "Inter", sans-serif;
-  --font-geist-sans: "Inter", "Geist", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", "Geist", system-ui, sans-serif;
+  --font-display: var(--font-archivo), "Archivo", "Inter", sans-serif;
+  --font-geist-sans: var(--font-inter), "Inter", "Geist", system-ui, sans-serif;
   --font-geist-mono: "Geist Mono", monospace;
 }
 
@@ -35,7 +35,7 @@
 body {
   background: var(--token-bg);
   color: var(--token-fg);
-  font-family: "Inter", "Geist", system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   margin: 0;
@@ -62,7 +62,7 @@ html.lenis body {
 
 /* Section headings */
 .section-label {
-  font-family: "Archivo", "Inter", sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-weight: 800;
   font-size: 0.75rem;
   letter-spacing: 0.1em;
@@ -72,13 +72,13 @@ html.lenis body {
 
 .section-braces {
   color: var(--token-border);
-  font-family: "Archivo", "Inter", sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-weight: 800;
   font-size: 0.875rem;
 }
 
 .section-heading {
-  font-family: "Archivo", "Inter", sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-weight: 300;
   font-size: clamp(2rem, 4vw, 3.5rem);
   line-height: 1.1;
@@ -87,7 +87,7 @@ html.lenis body {
 
 /* Text body */
 .text-body {
-  font-family: "Archivo", "Inter", sans-serif;
+  font-family: var(--font-display), sans-serif;
   font-weight: 300;
   font-size: 1.125rem;
   line-height: 1.6;

@@ -48,3 +48,6 @@ next-env.d.ts
 # scripts/track-used-assets.mjs) so they deploy to Vercel without bloat.
 # Never add new files to public/ and expect them to deploy — force-add them.
 public/
+
+# Internal project guide (UNILATERAL reference for agent + owner) — NOT for public repo
+PROJECT_GUIDE.md

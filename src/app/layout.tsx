@@ -1,5 +1,25 @@
 import type { Metadata } from "next";
+import { Archivo, Inter } from "next/font/google";
 import "./globals.css";
+
+/**
+ * Self-hosted fonts via next/font — guarantees the SAME typefaces on every
+ * machine/browser (no more falling back to system-ui when Inter/Archivo
+ * aren't installed locally). Weights match usage across the site.
+ */
+const archivo = Archivo({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-archivo",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -22,7 +42,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html
+      lang="en"
+      className={`h-full antialiased ${archivo.variable} ${inter.variable}`}
+    >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
