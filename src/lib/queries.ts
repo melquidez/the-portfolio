@@ -194,3 +194,20 @@ export const homePageQuery = groq`
     "heroVideoMobile": heroVideoMobile.asset->url,
   }
 `;
+
+/** "How We Work" process section (singleton doc _id: "howWeWork"). */
+export const howWeWorkQuery = groq`
+  *[_type == "howWeWork"][0] {
+    label,
+    heading,
+    subheading,
+    steps[] {
+      number,
+      title,
+      description,
+      details,
+      accent,
+      image,
+    },
+  }
+`;

@@ -124,3 +124,21 @@ export interface HomePageData {
   heroVideoDesktop?: string; // Sanity file asset URL (landscape)
   heroVideoMobile?: string; // Sanity file asset URL (vertical)
 }
+
+/** A single "How We Work" process step. */
+export interface ProcessStep {
+  number?: string;
+  title?: string;
+  description?: string;
+  details?: string[];
+  accent?: string;
+  image?: SanityImageSource;
+}
+
+/** "How We Work" section content (from howWeWorkQuery). */
+export interface HowWeWorkData {
+  label?: string;
+  heading?: string;
+  subheading?: string;
+  steps?: ProcessStep[];
+}
