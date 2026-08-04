@@ -33,3 +33,37 @@ export function resolveImage(
     return "";
   }
 }
+
+/**
+ * Resolve an image to a fixed 1200×630 URL for social share cards.
+ *
+ * Sanity resizes/crops on the fly, so the served image is ALWAYS exactly
+ * 1200×630. This keeps the actual image dimensions in sync with the
+ * og:image:width / og:image:height meta tags we emit, which Facebook needs
+ * to accept the image (a mismatch — e.g. a 2752px image declared as 1200 —
+ * makes Facebook ignore it).
+ *
+ * Accepts the same inputs as resolveImage (Sanity ref, URL, or path).
+ * Falls back to resolveImage when the input is a string we can't resize.
+ */
+export function resolveOgImage(
+  image: SanityImageSource | string | undefined | null,
+): string {
+  if (!image) return "";
+  // Sanity image reference → resize to exactly 1200×630.
+  if (typeof image !== "string") {
+    try {
+      return urlFor(image)
+        .width(1200)
+        .height(630)
+        .fit("fill")
+        .crop("center")
+        .auto("format")
+        .url();
+    } catch {
+      return "";
+    }
+  }
+  // Plain string/URL/path → can't resize server-side; use as-is.
+  return resolveImage(image);
+}

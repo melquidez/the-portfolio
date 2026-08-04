@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { SanityImageSource } from "@sanity/image-url";
-import { resolveImage } from "@/lib/image";
+import { resolveOgImage } from "@/lib/image";
 
 /**
  * Default social share image (1200×630) used when a page has no custom
@@ -40,7 +40,7 @@ export function buildPageMetadata(
   const ogTitle = meta?.ogTitle || title;
   const ogDescription = meta?.ogDescription || description;
   const ogImage = meta?.ogImage
-    ? resolveImage(meta.ogImage)
+    ? resolveOgImage(meta.ogImage)
     : DEFAULT_OG_IMAGE;
   // absolute URL for social previews (they don't resolve relative paths)
   const absoluteOgImage = ogImage?.startsWith("http")
@@ -58,9 +58,10 @@ export function buildPageMetadata(
       url: siteUrl,
       siteName: "MELQUIDEZ",
       type: "website",
-      images: absoluteOgImage
-        ? [{ url: absoluteOgImage, width: 1200, height: 630, alt: ogTitle }]
-        : undefined,
+      // Note: og:image width/height are intentionally omitted. Declaring
+      // fixed dimensions (e.g. 1200×630) that don't match the served image
+      // makes Facebook ignore it. Without them, scrapers read the real size.
+      images: absoluteOgImage ? [{ url: absoluteOgImage, alt: ogTitle }] : undefined,
     },
     twitter: {
       card: "summary_large_image",
