@@ -142,3 +142,15 @@ export interface HowWeWorkData {
   subheading?: string;
   steps?: ProcessStep[];
 }
+
+/** Services page copy (from servicesPageQuery). */
+export interface ServicesPageData {
+  offerLabel?: string;
+  offerHeading?: string;
+  offerSubheading?: string;
+  bridgeLabel?: string;
+  bridgeHeading?: string;
+  bridgeBody?: PortableTextBlock[];
+  bridgeCtaText?: string;
+  bridgeCtaLink?: string;
+}

@@ -6,6 +6,7 @@ import { pageMetadata } from "./pageMetadata";
 import { aboutPage } from "./aboutPage";
 import { homePage } from "./homePage";
 import { howWeWork } from "./howWeWork";
+import { servicesPage } from "./servicesPage";
 
 /** All document/object types the Studio can create. */
 export const schemaTypes = [
@@ -17,4 +18,5 @@ export const schemaTypes = [
   aboutPage,
   homePage,
   howWeWork,
+  servicesPage,
 ];

@@ -211,3 +211,17 @@ export const howWeWorkQuery = groq`
     },
   }
 `;
+
+/** Services page copy (singleton doc _id: "servicesPage"). */
+export const servicesPageQuery = groq`
+  *[_type == "servicesPage"][0] {
+    offerLabel,
+    offerHeading,
+    offerSubheading,
+    bridgeLabel,
+    bridgeHeading,
+    bridgeBody,
+    bridgeCtaText,
+    bridgeCtaLink,
+  }
+`;

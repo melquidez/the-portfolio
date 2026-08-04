@@ -1,12 +1,13 @@
 import Link from "next/link";
+import { PortableText } from "@portabletext/react";
 import ScrollReveal from "@/components/ScrollReveal";
 import ScrollJackHero from "@/components/ScrollJackHero";
 import SectionHeading from "@/components/SectionHeading";
 import HowWeWork from "@/sections/HowWeWork";
 import ServiceDetailCard from "@/components/ServiceDetailCard";
 import { fetchSanity } from "@/lib/sanity";
-import { allServicesQuery, pageHeroQuery } from "@/lib/queries";
-import type { ServiceData, PageHero } from "@/lib/types";
+import { allServicesQuery, pageHeroQuery, servicesPageQuery } from "@/lib/queries";
+import type { ServiceData, PageHero, ServicesPageData } from "@/lib/types";
 import type { Metadata } from "next";
 import { pageMetadataQuery } from "@/lib/queries";
 import { buildPageMetadata } from "@/lib/seo";
@@ -27,6 +28,7 @@ export default async function ServicesPage() {
   const hero = await fetchSanity<PageHero | null>(pageHeroQuery, {
     slug: "services",
   });
+  const copy = await fetchSanity<ServicesPageData | null>(servicesPageQuery);
 
   return (
     <div className="bg-[#fcfcfc]">
@@ -43,9 +45,12 @@ export default async function ServicesPage() {
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <ScrollReveal>
             <SectionHeading
-              label="What I Offer"
-              heading="Capabilities Across the Full Spectrum"
-              subheading="I bring a rare combination: design precision from years in print, technical depth from building production web apps, and strategic thinking from full-time marketing work. These aren't separate services — they're different lenses on the same problem."
+              label={copy?.offerLabel || "What I Offer"}
+              heading={copy?.offerHeading || "Capabilities Across the Full Spectrum"}
+              subheading={
+                copy?.offerSubheading ||
+                "I bring a rare combination: design precision from years in print, technical depth from building production web apps, and strategic thinking from full-time marketing work. These aren't separate services — they're different lenses on the same problem."
+              }
               className="mb-16"
             />
           </ScrollReveal>
@@ -67,25 +72,33 @@ export default async function ServicesPage() {
         <div className="max-w-4xl mx-auto px-6 md:px-16 text-center">
           <ScrollReveal>
             <SectionHeading
-              label="Where I'm Headed"
-              heading="Bridging AI &amp; Marketing"
+              label={copy?.bridgeLabel || "Where I'm Headed"}
+              heading={copy?.bridgeHeading || "Bridging AI & Marketing"}
               center
               className="mb-0"
             />
-            <p className="font-[family-name:var(--font-display)] text-base md:text-lg font-light text-[#757565] leading-relaxed max-w-2xl mx-auto mb-4">
-              I&apos;m actively exploring how artificial intelligence can transform
-              marketing workflows — from content generation and personalization
-              to campaign optimization and predictive analytics.
-            </p>
-            <p className="font-[family-name:var(--font-display)] text-base md:text-lg font-light text-[#757575] leading-relaxed max-w-2xl mx-auto mb-10">
-              The lines between creative, technical, and strategic work are
-              blurring. I want to be at the front of that curve.
-            </p>
+            {copy?.bridgeBody && copy.bridgeBody.length > 0 ? (
+              <div className="text-[#757575] space-y-4 max-w-2xl mx-auto mb-10">
+                <PortableText value={copy.bridgeBody} />
+              </div>
+            ) : (
+              <>
+                <p className="font-[family-name:var(--font-display)] text-base md:text-lg font-light text-[#757565] leading-relaxed max-w-2xl mx-auto mb-4">
+                  I&apos;m actively exploring how artificial intelligence can transform
+                  marketing workflows — from content generation and personalization
+                  to campaign optimization and predictive analytics.
+                </p>
+                <p className="font-[family-name:var(--font-display)] text-base md:text-lg font-light text-[#757575] leading-relaxed max-w-2xl mx-auto mb-10">
+                  The lines between creative, technical, and strategic work are
+                  blurring. I want to be at the front of that curve.
+                </p>
+              </>
+            )}
             <Link
-              href="/contact"
+              href={copy?.bridgeCtaLink || "/contact"}
               className="inline-flex items-center gap-2 px-8 py-4 bg-[#f55733] text-white rounded-full text-sm font-bold hover:bg-[#d94a2b] transition-all hover:shadow-lg hover:shadow-[#f55733]/20"
             >
-              Let&apos;s Talk
+              {copy?.bridgeCtaText || "Let's Talk"}
               <svg
                 width="16"
                 height="16"
