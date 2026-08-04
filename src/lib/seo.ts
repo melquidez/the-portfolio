@@ -2,6 +2,13 @@ import type { Metadata } from "next";
 import type { SanityImageSource } from "@sanity/image-url";
 import { resolveImage } from "@/lib/image";
 
+/**
+ * Default social share image (1200×630) used when a page has no custom
+ * ogImage in the CMS. Keeps og:image always present so Facebook/other
+ * scrapers never warn that it's missing.
+ */
+export const DEFAULT_OG_IMAGE = "/og-default.png";
+
 /** Raw pageMetadata document from Sanity. */
 export interface PageMetaData {
   slug?: string;
@@ -32,7 +39,9 @@ export function buildPageMetadata(
     meta?.description || fallback.description || undefined;
   const ogTitle = meta?.ogTitle || title;
   const ogDescription = meta?.ogDescription || description;
-  const ogImage = meta?.ogImage ? resolveImage(meta.ogImage) : undefined;
+  const ogImage = meta?.ogImage
+    ? resolveImage(meta.ogImage)
+    : DEFAULT_OG_IMAGE;
   // absolute URL for social previews (they don't resolve relative paths)
   const absoluteOgImage = ogImage?.startsWith("http")
     ? ogImage
