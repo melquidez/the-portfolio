@@ -21,7 +21,12 @@ const inter = Inter({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.melquidez.com";
+
 export const metadata: Metadata = {
+  // metadataBase lets Next.js resolve relative URLs (incl. og:url + og:image)
+  // to the correct per-page absolute URL at build time.
+  metadataBase: new URL(siteUrl),
   title: {
     default: "MELQUIDEZ — Creative · Developer · Growth Strategist",
     template: "%s — MELQUIDEZ",

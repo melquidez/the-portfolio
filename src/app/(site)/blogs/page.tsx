@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata(meta as never, {
     description:
       "Notes on AI, creative workflows, and growth strategy from Melquidez Lazaro — where design, code, and marketing meet.",
-  });
+  }, undefined, "/blogs");
 }
 
 export default async function BlogsPage() {

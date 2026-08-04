@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata(meta as never, {
     description:
       "Full-spectrum capabilities — branding & print design, web design & UI/UX, full-stack development, and growth marketing.",
-  });
+  }, undefined, "/services");
 }
 
 export default async function ServicesPage() {

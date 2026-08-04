@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata(meta as never, {
     description:
       "A selection of work spanning branding, web design, development, and marketing.",
-  });
+  }, undefined, "/projects");
 }
 
 export default async function ProjectsPage() {

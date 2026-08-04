@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata(meta as never, {
     description:
       "About Melquidez Lazaro — designer, full-stack developer, and growth strategist bridging design, code, and brand strategy.",
-  });
+  }, undefined, "/about");
 }
 
 export default async function AboutPage() {

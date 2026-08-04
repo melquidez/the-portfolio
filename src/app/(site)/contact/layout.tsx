@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata(meta as never, {
     description:
       "Let's build something together. Reach out for brand identity, web design and development, or growth strategy.",
-  });
+  }, undefined, "/contact");
 }
 
 export default function ContactLayout({

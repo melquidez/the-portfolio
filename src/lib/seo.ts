@@ -33,6 +33,7 @@ export function buildPageMetadata(
   meta: PageMetaData | null | undefined,
   fallback: { title?: string; description?: string } = {},
   siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://the-portfolio-one-flame.vercel.app",
+  path = "",
 ): Metadata {
   const title = meta?.title || fallback.title || "MELQUIDEZ";
   const description =
@@ -49,13 +50,18 @@ export function buildPageMetadata(
       ? `${siteUrl}${ogImage}`
       : undefined;
 
+  // Canonical per-page URL. Facebook keys its share cache by og:url — if
+  // every page shared the homepage URL, Facebook would show the homepage
+  // image for every share. Pass the page path (e.g. "/services").
+  const pageUrl = `${siteUrl.replace(/\/$/, "")}${path}`;
+
   return {
     title,
     description,
     openGraph: {
       title: ogTitle,
       description: ogDescription,
-      url: siteUrl,
+      url: pageUrl,
       siteName: "MELQUIDEZ",
       type: "website",
       // Note: og:image width/height are intentionally omitted. Declaring

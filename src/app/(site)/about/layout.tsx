@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata(meta as never, {
     description:
       "The story of Melquidez Lazaro — from a high-school HTML lesson and a design pivot, through the printing press, to growth marketing and AI. Creative. Developer. Growth Strategist.",
-  });
+  }, undefined, "/about");
 }
 
 export default function AboutLayout({
