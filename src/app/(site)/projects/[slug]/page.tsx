@@ -82,6 +82,7 @@ export default async function ProjectDetailPage({
             src={resolveImage(project.heroImage)}
             alt={project.title}
             fill
+            sizes="100vw"
             className="object-cover"
             priority
           />
@@ -200,6 +201,7 @@ export default async function ProjectDetailPage({
                         src={p.image}
                         alt={p.title}
                         fill
+                        sizes="(max-width: 1024px) 50vw, 33vw"
                         className="object-cover transition-all duration-700 group-hover:scale-105"
                       />
                     </div>

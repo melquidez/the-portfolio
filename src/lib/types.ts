@@ -66,3 +66,51 @@ export interface SiteSettings {
   tagline?: string;
   aboutTeaser?: string;
 }
+
+/** Hero block shared by static pages (door-scroll hero). */
+export interface PageHero {
+  heroHeading?: string;
+  heroTagline?: string;
+  heroBgImage?: SanityImageSource;
+  heroHashColor?: string;
+}
+
+/** A single About-page milestone (My Journey timeline entry). */
+export interface Milestone {
+  date?: string;
+  title?: string;
+  desc?: string;
+  image?: SanityImageSource;
+  accent?: string;
+  tags?: string[];
+  projects?: { _id: string; title: string; slug: string; category: string; heroImage?: SanityImageSource }[];
+}
+
+/** A single About-page specialty/skill card. */
+export interface Specialty {
+  title?: string;
+  desc?: string;
+  iconName?: "print" | "code" | "growth" | "ai";
+  color?: string;
+}
+
+/** Full About page content (from aboutPageQuery). */
+export interface AboutPageData extends PageHero {
+  whoAmILabel?: string;
+  whoAmIHeading?: string;
+  whoAmIImage?: SanityImageSource;
+  whoAmIBody?: PortableTextBlock[];
+  stats?: { label?: string; target?: number; suffix?: string }[];
+  journeyLabel?: string;
+  journeyHeading?: string;
+  journeySubheading?: string;
+  milestones?: Milestone[];
+  specialtiesLabel?: string;
+  specialtiesHeading?: string;
+  specialtiesSubheading?: string;
+  specialties?: Specialty[];
+  philosophyLabel?: string;
+  philosophyHeading1?: string;
+  philosophyHeading2?: string;
+  philosophyBody?: PortableTextBlock[];
+}

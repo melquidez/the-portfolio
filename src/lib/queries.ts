@@ -131,5 +131,54 @@ export const pageMetadataQuery = groq`
     ogTitle,
     ogDescription,
     ogImage,
+    heroHeading,
+    heroTagline,
+    heroBgImage,
+    heroHashColor,
+  }
+`;
+
+/** Page hero (door-scroll hero) for a single static page, keyed by slug. */
+export const pageHeroQuery = groq`
+  *[_type == "pageMetadata" && slug == $slug][0] {
+    heroHeading,
+    heroTagline,
+    heroBgImage,
+    heroHashColor,
+  }
+`;
+
+/** Full About page content (singleton doc _id: "aboutPage"). */
+export const aboutPageQuery = groq`
+  *[_type == "aboutPage"][0] {
+    heroHeading,
+    heroTagline,
+    heroBgImage,
+    heroHashColor,
+    whoAmILabel,
+    whoAmIHeading,
+    whoAmIImage,
+    whoAmIBody,
+    stats[] { label, "target": value, suffix },
+    journeyLabel,
+    journeyHeading,
+    journeySubheading,
+    milestones[] {
+      date,
+      title,
+      desc,
+      image,
+      accent,
+      tags,
+      projects[]-> { _id, title, "slug": slug.current, category, heroImage },
+    },
+    specialtiesLabel,
+    specialtiesHeading,
+    specialtiesSubheading,
+    specialties[] { title, desc, iconName, color },
+    philosophyLabel,
+    philosophyHeading1,
+    philosophyHeading2,
+    philosophyBody,
   }
 `;

@@ -63,6 +63,35 @@ export const pageMetadata = defineType({
       options: { hotspot: true },
       description: '1200×630 recommended. Used for Facebook, LinkedIn, X/Twitter cards.',
     }),
+    // ── Page hero (door-scroll hero) ─────────────────────────────
+    // Blog deliberately has NO hero — leave these blank for the "blog" doc.
+    defineField({
+      name: "heroHeading",
+      title: "Hero heading",
+      type: "string",
+      description: "The big # heading (e.g. \"about\", \"services\"). Shown on the scroll doors.",
+    }),
+    defineField({
+      name: "heroTagline",
+      title: "Hero tagline",
+      type: "text",
+      rows: 2,
+      description: "The tagline that fades in over the hero image.",
+    }),
+    defineField({
+      name: "heroBgImage",
+      title: "Hero background image",
+      type: "image",
+      options: { hotspot: true },
+      description: "Background image behind the doors.",
+    }),
+    defineField({
+      name: "heroHashColor",
+      title: "Hero # color",
+      type: "string",
+      initialValue: "#f55733",
+      description: "Color of the # symbol. Hex value, e.g. #f55733.",
+    }),
   ],
   preview: {
     select: { title: "slug", media: "ogImage" },

@@ -71,6 +71,8 @@ export default function ScrollJackHero({
                     src={bgImage}
                     alt=""
                     fill
+                    priority
+                    sizes="100vw"
                     className="object-cover opacity-50"
                 />
 

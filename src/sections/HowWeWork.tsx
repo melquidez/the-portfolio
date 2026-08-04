@@ -172,6 +172,7 @@ function ProcessStep({
                             src={`/assets/images/${step.image}`}
                             alt={step.title}
                             fill
+                            sizes="(max-width: 768px) 100vw, 50vw"
                             className="object-cover transition-all duration-700 group-hover:scale-105"
                         />
                         {/* Gradient overlay */}

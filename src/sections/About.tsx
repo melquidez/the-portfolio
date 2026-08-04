@@ -1,14 +1,14 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
 import AboutBio, { AboutHeading } from "@/components/AboutBio";
-import LogoMarquee, {
-    companyLogosRow1,
-    companyLogosRow2,
-} from "@/components/LogoMarquee";
+// Marquee logos — temporarily not used (Mel: not using for now).
+// import LogoMarquee, {
+//     companyLogosRow1,
+//     companyLogosRow2,
+// } from "@/components/LogoMarquee";
 
 export default function About() {
     return (
@@ -29,6 +29,7 @@ export default function About() {
                                     src="/assets/images/xmKml0E7v2iBI4zbbj0yVccaQwg_2463.jpeg"
                                     alt="MELQUIDEZ Studio"
                                     fill
+                                    sizes="(max-width: 1024px) 100vw, 50vw"
                                     className="object-cover"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
@@ -43,9 +44,10 @@ export default function About() {
                         <AboutBio />
 
                         {/* Company logos — double-row scrolling marquee */}
-                        <div className="mt-10">
+                        {/* Temporarily removed — not using marquee logos for now. */}
+                        {/* <div className="mt-10">
                             <LogoMarquee row1={companyLogosRow1} row2={companyLogosRow2} />
-                        </div>
+                        </div> */}
 
                         <div className="mt-8 text-center">
                             <Link

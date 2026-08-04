@@ -5,11 +5,12 @@ import SectionHeading from "@/components/SectionHeading";
 import HowWeWork from "@/sections/HowWeWork";
 import ServiceDetailCard from "@/components/ServiceDetailCard";
 import { fetchSanity } from "@/lib/sanity";
-import { allServicesQuery } from "@/lib/queries";
-import type { ServiceData } from "@/lib/types";
+import { allServicesQuery, pageHeroQuery } from "@/lib/queries";
+import type { ServiceData, PageHero } from "@/lib/types";
 import type { Metadata } from "next";
 import { pageMetadataQuery } from "@/lib/queries";
 import { buildPageMetadata } from "@/lib/seo";
+import { resolveImage } from "@/lib/image";
 
 export const revalidate = 60;
 
@@ -23,14 +24,18 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ServicesPage() {
   const services = await fetchSanity<ServiceData[]>(allServicesQuery);
+  const hero = await fetchSanity<PageHero | null>(pageHeroQuery, {
+    slug: "services",
+  });
 
   return (
     <div className="bg-[#fcfcfc]">
       {/* ===== Hero ===== */}
       <ScrollJackHero
-        bgImage="/assets/images/6GwrKzXzNodjRpfhql82bLNul1E_c015.jpeg"
-        tagline="The most interesting work happens where disciplines collide — design, code, and strategy in one craft."
-        heading="services"
+        bgImage={hero?.heroBgImage ? resolveImage(hero.heroBgImage) : "/assets/images/6GwrKzXzNodjRpfhql82bLNul1E_c015.jpeg"}
+        tagline={hero?.heroTagline ?? "The most interesting work happens where disciplines collide — design, code, and strategy in one craft."}
+        heading={hero?.heroHeading ?? "services"}
+        hashColor={hero?.heroHashColor ?? "#f55733"}
       />
 
       {/* ===== What We Offer ===== */}

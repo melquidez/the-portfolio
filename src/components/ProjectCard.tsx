@@ -45,6 +45,7 @@ export function ProjectStack({
                         src={resolveImage(image)}
                         alt={title}
                         fill
+                        sizes="96px"
                         className="object-cover transition-all duration-500 group-hover:scale-110"
                     />
                 </div>
@@ -102,6 +103,7 @@ export default function ProjectCard({
                     src={resolveImage(image)}
                     alt={title}
                     fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover transition-all duration-700 group-hover:scale-105"
                 />
                 {/* Dark gradient overlay at bottom for text readability */}

@@ -91,6 +91,7 @@ export default async function BlogPostPage({
               src={resolveImage(post.coverImage)}
               alt={post.title}
               fill
+              sizes="(max-width: 896px) 100vw, 896px"
               className="object-cover"
               priority
             />
@@ -149,6 +150,7 @@ export default async function BlogPostPage({
                         src={resolveImage(value)}
                         alt=""
                         fill
+                        sizes="(max-width: 896px) 100vw, 896px"
                         className="object-cover"
                       />
                     </div>

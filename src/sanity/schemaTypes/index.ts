@@ -3,6 +3,7 @@ import { service } from "./service";
 import { post } from "./post";
 import { siteSettings } from "./siteSettings";
 import { pageMetadata } from "./pageMetadata";
+import { aboutPage } from "./aboutPage";
 
 /** All document/object types the Studio can create. */
-export const schemaTypes = [project, service, post, siteSettings, pageMetadata];
+export const schemaTypes = [project, service, post, siteSettings, pageMetadata, aboutPage];

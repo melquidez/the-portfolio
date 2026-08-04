@@ -2,8 +2,10 @@ import ScrollJackHero from "@/components/ScrollJackHero";
 import Projects from "@/sections/Projects";
 import type { Metadata } from "next";
 import { fetchSanity } from "@/lib/sanity";
-import { pageMetadataQuery } from "@/lib/queries";
+import { pageMetadataQuery, pageHeroQuery } from "@/lib/queries";
 import { buildPageMetadata } from "@/lib/seo";
+import { resolveImage } from "@/lib/image";
+import type { PageHero } from "@/lib/types";
 
 export const revalidate = 60;
 
@@ -15,14 +17,18 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+    const hero = await fetchSanity<PageHero | null>(pageHeroQuery, {
+        slug: "projects",
+    });
     return (
         <>
             {/* ===== Hero — ScrollJack doors ===== */}
             <ScrollJackHero
-                bgImage="https://cdn.sanity.io/images/rtvrncn0/production/f29928e20d764cfc7a982a8f9fd1e6266bbc0b30-1920x1298.jpg?auto=format"
-                heading="projects"
-                tagline="Innovation begins with curiosity — and we never stop asking better questions."
+                bgImage={hero?.heroBgImage ? resolveImage(hero.heroBgImage) : "https://cdn.sanity.io/images/rtvrncn0/production/f29928e20d764cfc7a982a8f9fd1e6266bbc0b30-1920x1298.jpg?auto=format"}
+                heading={hero?.heroHeading ?? "projects"}
+                tagline={hero?.heroTagline ?? "Innovation begins with curiosity — and we never stop asking better questions."}
+                hashColor={hero?.heroHashColor ?? "#f55733"}
             />
 
             {/* ===== Featured Projects ===== */}
