@@ -53,12 +53,16 @@ export function resolveOgImage(
   // Sanity image reference → resize to exactly 1200×630.
   if (typeof image !== "string") {
     try {
+      // Force JPG (fm=jpg), NOT auto=format: social crawlers (Facebook,
+      // LinkedIn, X) often request WebP via their Accept header, and
+      // auto=format would serve WebP — which they reject, silently falling
+      // back to the default og image. A forced JPG always works.
       return urlFor(image)
         .width(1200)
         .height(630)
         .fit("fill")
         .crop("center")
-        .auto("format")
+        .format("jpg")
         .url();
     } catch {
       return "";
