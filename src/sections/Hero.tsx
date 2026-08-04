@@ -2,12 +2,30 @@
 
 import { useRef, useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import type { HomePageData } from "@/lib/types";
 
-export default function Hero() {
+interface HeroProps {
+  /** Homepage hero content, fetched server-side from the Sanity CMS. */
+  content: HomePageData;
+}
+
+export default function Hero({ content }: HeroProps) {
     const sectionRef = useRef<HTMLElement>(null);
     const [isMobile, setIsMobile] = useState(
         typeof window !== "undefined" ? window.innerWidth < 768 : false
     );
+
+    // Hero content from CMS, falling back to the original hardcoded copy.
+    const kicker = content.heroKicker || "Creative · Developer · Growth Strategist";
+    const heading = content.heroHeading || "melquidez";
+    const subtitle =
+        content.heroSubtitle ||
+        "Bridging design, code, and brand strategy to build digital experiences that actually move businesses forward.";
+    // Videos: mobile (vertical) on <768px, desktop (landscape) otherwise.
+    const videoSrc = isMobile
+        ? content.heroVideoMobile || "/assets/videos/hero-video-2.mp4"
+        : content.heroVideoDesktop || "/assets/videos/hero-video-1.mp4";
+    const poster = content.heroPoster || "/assets/images/video-poster-1.jpg";
 
     // Lock slide to initial viewport (svh — small viewport, stable on iOS)
     const slidePx =
@@ -48,10 +66,10 @@ export default function Hero() {
                     loop
                     playsInline
                     preload="auto"
-                    poster="/assets/images/video-poster-1.jpg"
+                    poster={poster}
                     className="w-full h-full object-cover"
                 >
-                    <source src="/assets/videos/hero-video-1.mp4" type="video/mp4" />
+                    <source src={videoSrc} type="video/mp4" />
                 </video>
             </div>
 
@@ -75,18 +93,17 @@ export default function Hero() {
                                     <path d="M 18.214 0 L 15.786 0 L 15.786 14.068 L 5.838 4.121 L 4.121 5.838 L 14.068 15.786 L 0 15.786 L 0 18.214 L 14.068 18.214 L 4.121 28.162 L 5.838 29.879 L 15.786 19.931 L 15.786 34 L 18.214 34 L 18.214 19.931 L 28.162 29.879 L 29.879 28.162 L 19.931 18.214 L 34 18.214 L 34 15.786 L 19.931 15.786 L 29.879 5.838 L 28.162 4.121 L 18.214 14.068 Z" fill="#f55733" />
                                 </svg>
                                 <p className="font-[family-name:var(--font-display)] text-[10px] md:text-xs font-extrabold tracking-[0.2em] uppercase text-[#545454]">
-                                    Creative · Developer · Growth Strategist
+                                    {kicker}
                                 </p>
                             </div>
 
                             <h1 className="font-[family-name:var(--font-display)] text-5xl sm:text-7xl md:text-[150px] lg:text-[160px] font-extrabold leading-[0.8] text-[#333] tracking-tight">
-                                melquidez
+                                {heading}
                                 <span className="text-accent text-[50px] md:text-[94px] font-[family-name:var(--font-sans)]">.</span>
                             </h1>
 
                             <p className="mt-3 md:mt-5 max-w-md font-[family-name:var(--font-display)] text-sm md:text-lg font-light text-[#545454] leading-relaxed">
-                                Bridging design, code, and brand strategy to build digital 
-                                experiences that actually move businesses forward.
+                                {subtitle}
                             </p>
                         </div>
                     </div>

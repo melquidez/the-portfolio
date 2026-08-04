@@ -182,3 +182,15 @@ export const aboutPageQuery = groq`
     philosophyBody,
   }
 `;
+
+/** Full homepage content (singleton doc _id: "homePage"). */
+export const homePageQuery = groq`
+  *[_type == "homePage"][0] {
+    heroKicker,
+    heroHeading,
+    heroSubtitle,
+    "heroPoster": heroPoster.asset->url,
+    "heroVideoDesktop": heroVideoDesktop.asset->url,
+    "heroVideoMobile": heroVideoMobile.asset->url,
+  }
+`;

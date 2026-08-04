@@ -7,8 +7,9 @@ import Insights from "@/sections/Insights";
 import Contact from "@/sections/Contact";
 import type { Metadata } from "next";
 import { fetchSanity } from "@/lib/sanity";
-import { pageMetadataQuery } from "@/lib/queries";
+import { pageMetadataQuery, homePageQuery } from "@/lib/queries";
 import { buildPageMetadata } from "@/lib/seo";
+import type { HomePageData } from "@/lib/types";
 
 async function getPageMeta(slug: string) {
   return fetchSanity<Record<string, string | undefined>>(pageMetadataQuery, {
@@ -26,10 +27,11 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default function Home() {
+export default async function Home() {
+    const home = await fetchSanity<HomePageData | null>(homePageQuery);
     return (
         <>
-            <Hero />
+            <Hero content={home ?? {}} />
             <About />
             <Projects />
             <Services />

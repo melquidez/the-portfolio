@@ -114,3 +114,13 @@ export interface AboutPageData extends PageHero {
   philosophyHeading2?: string;
   philosophyBody?: PortableTextBlock[];
 }
+
+/** Homepage content (from homePageQuery). */
+export interface HomePageData {
+  heroKicker?: string;
+  heroHeading?: string;
+  heroSubtitle?: string;
+  heroPoster?: string; // Sanity image URL
+  heroVideoDesktop?: string; // Sanity file asset URL (landscape)
+  heroVideoMobile?: string; // Sanity file asset URL (vertical)
+}
